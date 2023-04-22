@@ -23,7 +23,13 @@ const props = Astro.props;
     />
     <SEO {...props} />
   </head>
-  <body>
+  <body
+    class:list={[
+      {
+        "debug-screens": import.meta.env.DEV,
+      },
+    ]}
+  >
     <slot />
   </body>
 </html>

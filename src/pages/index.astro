@@ -3,6 +3,7 @@ import { Image } from "@astrojs/image/components";
 import Base from "../layouts/base.astro";
 
 import cartoon from "@root/public/cartoon.png";
+import Name from "@components/home/name.astro";
 ---
 
 <Base
@@ -16,26 +17,16 @@ import cartoon from "@root/public/cartoon.png";
 
   <main class="relative min-h-screen w-screen">
     <section
-      class="flex h-screen w-screen flex-col items-center justify-center gap-8 md:flex-row md:gap-12"
+      class="flex h-screen w-screen flex-col items-center justify-center gap-8 md:gap-12 lg:flex-row"
     >
       <Image
         src={cartoon}
         format="webp"
         alt="Cartoon Shubhajit"
-        class="h-40 w-40 rounded-full md:h-64 md:w-64"
+        class="h-40 w-40 rounded-full sm:h-64 sm:w-64"
       />
 
-      <div class="flex flex-col items-center">
-        <span
-          class="text-center font-['Train_One'] text-5xl uppercase text-zinc-100 md:text-8xl"
-        >
-          Shubhajit
-        </span>
-        <span
-          class="mt-4 ml-2 text-center font-[Asar] text-2xl uppercase tracking-[1rem] text-zinc-200 md:ml-6 md:text-5xl md:tracking-[2rem]"
-          >Chatterjee</span
-        >
-      </div>
+      <Name />
     </section>
   </main>
 </Base>
