@@ -1,3 +1,4 @@
+const plugin = require("tailwindcss/plugin");
 const { fontFamily } = require("tailwindcss/defaultTheme");
 
 /** @type {import('tailwindcss').Config} */
@@ -16,5 +17,16 @@ module.exports = {
       },
     },
   },
-  plugins: [require("tailwindcss-debug-screens")],
+  plugins: [
+    require("tailwindcss-debug-screens"),
+    plugin(function CustomBackgrounds({ addComponents }) {
+      addComponents({
+        ".bg-grid": {
+          "background-image": `linear-gradient(rgba(255, 255, 255, 0.008) 1px, transparent 2px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.008) 2px, transparent 2px)`,
+          "background-size": `50px 50px`,
+        },
+      });
+    }),
+  ],
 };

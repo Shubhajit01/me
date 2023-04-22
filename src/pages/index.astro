@@ -10,10 +10,7 @@ import Name from "@components/home/name.astro";
   title="Shubhajit Chatterjee"
   description="Transform your digital landscape with a talented software developer specializing in Angular and React. With a strong eye for design and a passion for innovation, I create intuitive user experiences that captivate audiences. From dynamic front-end solutions to powerful back-end integrations, my portfolio showcases my expertise in building seamless, high-performance web applications. Let's collaborate to bring your vision to life."
 >
-  <div
-    class="fixed inset-0 h-screen w-screen bg-[url('/grid.svg')] opacity-[0.02]"
-  >
-  </div>
+  <div class="bg-grid fixed inset-0 h-screen w-screen"></div>
 
   <main class="relative min-h-screen w-screen">
     <section
@@ -22,8 +19,9 @@ import Name from "@components/home/name.astro";
       <Image
         src={cartoon}
         format="webp"
-        alt="Cartoon Shubhajit"
-        class="h-40 w-40 rounded-full sm:h-64 sm:w-64"
+        alt=""
+        class="h-40 w-40 rounded-full border-none bg-slate-900/5 backdrop-blur-sm sm:h-60 sm:w-60"
+        fetchpriority="high"
       />
 
       <Name />
