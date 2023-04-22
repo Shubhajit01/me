@@ -12,9 +12,7 @@ export default defineConfig({
         path: "./tailwind.config.cjs",
       },
     }),
-    image({
-      serviceEntryPoint: "@astrojs/image/sharp",
-    }),
+    image(),
     solidJs(),
   ],
 });
