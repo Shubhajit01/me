@@ -1,15 +1,40 @@
 ---
+import { Image } from "@astrojs/image/components";
+import Base from "../layouts/base.astro";
+
+import cartoon from "@root/public/cartoon.png";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  title="Shubhajit Chatterjee"
+  description="Transform your digital landscape with a talented software developer specializing in Angular and React. With a strong eye for design and a passion for innovation, I create intuitive user experiences that captivate audiences. From dynamic front-end solutions to powerful back-end integrations, my portfolio showcases my expertise in building seamless, high-performance web applications. Let's collaborate to bring your vision to life."
+>
+  <div
+    class="fixed inset-0 h-screen w-screen bg-[url('/grid.svg')] opacity-[0.01]"
+  >
+  </div>
+
+  <main class="relative min-h-screen w-screen">
+    <section
+      class="flex h-screen w-screen flex-col items-center justify-center gap-8 md:flex-row md:gap-12"
+    >
+      <Image
+        src={cartoon}
+        alt="Cartoon Shubhajit"
+        class="h-40 w-40 rounded-full md:h-64 md:w-64"
+      />
+
+      <div class="flex flex-col items-center">
+        <span
+          class="text-center font-['Train_One'] text-5xl uppercase text-zinc-100 md:text-8xl"
+        >
+          Shubhajit
+        </span>
+        <span
+          class="mt-4 ml-2 text-center font-[Asar] text-2xl uppercase tracking-[1rem] text-zinc-200 md:ml-6 md:text-5xl md:tracking-[2rem]"
+          >Chatterjee</span
+        >
+      </div>
+    </section>
+  </main>
+</Base>
