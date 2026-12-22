@@ -257,6 +257,14 @@ h3 {
   line-height: 1.4;
 }
 
+h3 small {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
 h4 {
   margin: 2rem 0 0.5rem;
   font-size: 1rem;
