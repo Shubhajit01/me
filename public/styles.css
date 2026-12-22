@@ -758,20 +758,20 @@ svg .pop {
   @supports (animation-timeline: view()) and (animation-range: entry) {
     /* Both bars grow at the same speed, so the shorter new bar finishes first */
     .bar {
-      animation: fill calc(var(--part, 1) * 1.2s) linear 0.2s both;
+      animation: fill calc(var(--part, 1) * 0.6s) linear 0.05s both;
     }
     .bar + span {
-      animation: fade 0.3s ease-out calc(var(--part, 1) * 1.2s + 0.2s) both;
+      animation: fade 0.2s ease-out calc(var(--part, 1) * 0.6s + 0.05s) both;
     }
     /* --i is the order of the part, --wait is a delay */
     .pop {
-      animation: pop 0.35s ease-out calc(var(--i, 0) * 70ms + 0.2s) both;
+      animation: pop 0.35s ease-out calc(var(--i, 0) * 70ms + 0.05s) both;
     }
     .fill {
-      animation: fill 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--wait, 0s) + 0.2s) both;
+      animation: fill 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--wait, 0s) + 0.05s) both;
     }
     .draw {
-      animation: draw 0.9s ease-out 0.3s both;
+      animation: draw 0.6s ease-out 0.05s both;
     }
 
     @supports (timeline-trigger: --seen view()) {
