@@ -22,7 +22,7 @@ For a bar, `--part` on `<p class="win">` is the new value divided by the old val
 
 ### Details of an achievement
 
-Each row also has a `<dd class="details">`: a title (`<h5>`), then small labels (`<h6>`) with text. It opens on hover, focus or tap.
+Each row also has a `<dd class="details">`: a title (`<h5>`), then Why (the situation), What (the task), How (the action) and Result (`<h6>`), with 1 short sentence each. Leave out a part that you do not know. It opens on hover, focus or tap.
 
 It follows the mouse with CSS only. The `<i>` elements in `track` are 32 x 3 invisible cells over the row. The cell below the mouse becomes the CSS anchor, and the details move to it with a spring curve that [Motion](https://motion.dev) calculated. For a new row, copy a full row and change the `id`, `popovertarget` and `interestfor` values.
 
