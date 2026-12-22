@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>Shubhajit Chatterjee, Full-Stack Software Engineer</title>
     <meta name="description" content="Full-Stack Software Engineer in Hyderabad. React, TypeScript, Node.js, Python and AI products." />
     <link rel="canonical" href="https://me.shubhajit.workers.dev/" />
@@ -19,7 +20,11 @@
   <body>
     <main>
       <header>
-        <img class="avatar" src="avatar.webp" alt="Cartoon of Shubhajit at a laptop" width="72" height="72" />
+        <picture>
+          <source type="image/avif" srcset="avatar.avif" />
+          <source type="image/webp" srcset="avatar.webp" />
+          <img class="avatar" src="avatar.png" alt="Illustrated portrait of Shubhajit" width="72" height="72" />
+        </picture>
         <h1>Hey, I’m <span>Shubhajit</span></h1>
         <p class="quiet">Full-Stack Software Engineer, Hyderabad</p>
         <nav class="links" aria-label="Profile links">
@@ -87,26 +92,26 @@
               <dd class="change">
                 <div>
                   <svg aria-hidden="true" width="62" height="60" viewBox="0 0 104 100">
-                    <rect stroke="#aab1bd" stroke-width="1.5" x="1" y="1" width="102" height="98" rx="6" />
-                    <path stroke="#aab1bd" stroke-width="3" d="M10 11h28" /><rect fill="#d5d9e0" x="9" y="16" width="86" height="9" rx="2" />
-                    <path stroke="#aab1bd" stroke-width="3" d="M10 33h42" /><rect fill="#d5d9e0" x="9" y="38" width="86" height="9" rx="2" />
-                    <path stroke="#aab1bd" stroke-width="3" d="M10 55h22" /><rect fill="#d5d9e0" x="9" y="60" width="86" height="9" rx="2" />
-                    <path stroke="#aab1bd" stroke-width="3" d="M10 77h36" /><rect fill="#d5d9e0" x="9" y="82" width="86" height="9" rx="2" />
+                    <rect class="stroke-sketch" stroke-width="1.5" x="1" y="1" width="102" height="98" rx="6" />
+                    <path class="stroke-sketch" stroke-width="3" d="M10 11h28" /><rect class="fill-line" x="9" y="16" width="86" height="9" rx="2" />
+                    <path class="stroke-sketch" stroke-width="3" d="M10 33h42" /><rect class="fill-line" x="9" y="38" width="86" height="9" rx="2" />
+                    <path class="stroke-sketch" stroke-width="3" d="M10 55h22" /><rect class="fill-line" x="9" y="60" width="86" height="9" rx="2" />
+                    <path class="stroke-sketch" stroke-width="3" d="M10 77h36" /><rect class="fill-line" x="9" y="82" width="86" height="9" rx="2" />
                   </svg>
                   <p>long form</p>
                 </div>
-                <svg class="arrow" aria-hidden="true" width="30" height="12" viewBox="0 0 40 16" stroke="#1d4ed8" stroke-width="2.5">
+                <svg class="stroke-accent arrow" aria-hidden="true" width="30" height="12" viewBox="0 0 40 16" stroke-width="2.5">
                   <path class="draw" pathLength="1" d="M2 8h35M30 2l7 6-7 6" />
                 </svg>
                 <div>
                   <svg aria-hidden="true" width="82" height="60" viewBox="0 0 136 100" stroke-width="3">
                     <g class="pop" style="--i: 9">
-                      <path fill="#d5d9e0" d="M6 8h78a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H18l-8 8v-8H6a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" />
-                      <path stroke="#5b6370" d="M12 18h62M12 28h36" />
+                      <path class="fill-line" d="M6 8h78a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H18l-8 8v-8H6a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" />
+                      <path class="stroke-quiet" d="M12 18h62M12 28h36" />
                     </g>
                     <g class="pop" style="--i: 16">
-                      <path fill="#1d4ed8" d="M52 54h78a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-4v8l-8-8H52a6 6 0 0 1-6-6V60a6 6 0 0 1 6-6z" />
-                      <path stroke="#fff" d="M58 64h50M58 74h64" />
+                      <path class="fill-accent" d="M52 54h78a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-4v8l-8-8H52a6 6 0 0 1-6-6V60a6 6 0 0 1 6-6z" />
+                      <path class="stroke-on-accent" d="M58 64h50M58 74h64" />
                     </g>
                   </svg>
                   <p class="win"><span class="sr-only">Now: </span>quick, short chat</p>
@@ -119,7 +124,7 @@
                 <p><span class="typo">make this sentense more clear</span></p>
                 <p class="fixed win pop" style="--i: 6">
                   <span>Make this sentence clearer.</span>
-                  <svg aria-hidden="true" width="16" height="14" viewBox="0 0 16 14" stroke="#1d4ed8" stroke-width="3"><path class="draw" pathLength="1" d="M2 7l4 5 8-10" /></svg>
+                  <svg class="stroke-accent" aria-hidden="true" width="16" height="14" viewBox="0 0 16 14" stroke-width="3"><path class="draw" pathLength="1" d="M2 7l4 5 8-10" /></svg>
                 </p>
               </dd>
             </div>
@@ -137,13 +142,13 @@
               <dt>Raw street maps made searchable</dt>
               <dd>
                 <svg aria-hidden="true" width="240" height="76" viewBox="0 0 240 76" stroke-width="3">
-                  <path stroke="#d5d9e0" d="M0 22L50 8 104 14 160 26 240 50M50 8L62 44 56 76M104 14L112 56 118 76M160 26L152 0M160 26L176 76M112 56L170 60 240 72M62 44L0 40M204 39L196 0" />
-                  <path class="draw" pathLength="1" stroke="#1d4ed8" d="M6 58 62 44 112 56 160 26 234 14" />
-                  <circle class="pop" style="--i: 3" fill="#1d4ed8" cx="6" cy="58" r="5" />
-                  <circle class="pop" style="--i: 6" fill="#1d4ed8" cx="62" cy="44" r="5" />
-                  <circle class="pop" style="--i: 9" fill="#1d4ed8" cx="112" cy="56" r="5" />
-                  <circle class="pop" style="--i: 12" fill="#1d4ed8" cx="160" cy="26" r="5" />
-                  <circle class="pop" style="--i: 15" fill="#1d4ed8" cx="234" cy="14" r="5" />
+                  <path class="stroke-line" d="M0 22L50 8 104 14 160 26 240 50M50 8L62 44 56 76M104 14L112 56 118 76M160 26L152 0M160 26L176 76M112 56L170 60 240 72M62 44L0 40M204 39L196 0" />
+                  <path class="stroke-accent draw" pathLength="1" d="M6 58 62 44 112 56 160 26 234 14" />
+                  <circle class="fill-accent pop" style="--i: 3" cx="6" cy="58" r="5" />
+                  <circle class="fill-accent pop" style="--i: 6" cx="62" cy="44" r="5" />
+                  <circle class="fill-accent pop" style="--i: 9" cx="112" cy="56" r="5" />
+                  <circle class="fill-accent pop" style="--i: 12" cx="160" cy="26" r="5" />
+                  <circle class="fill-accent pop" style="--i: 15" cx="234" cy="14" r="5" />
                 </svg>
                 <p class="win">versioned and repeatable</p>
               </dd>
@@ -155,7 +160,7 @@
               <dt>Just ask, and AI sets the filters</dt>
               <dd>
                 <p class="search">
-                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" stroke="#5b6370" stroke-width="2"><circle cx="6" cy="6" r="4.5" /><path d="M9.5 9.5L13 13" /></svg>
+                  <svg class="stroke-quiet" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" stroke-width="2"><circle cx="6" cy="6" r="4.5" /><path d="M9.5 9.5L13 13" /></svg>
                   new items from last week
                 </p>
                 <p class="filters"><span class="pop" style="--i: 6">new</span> <span class="pop" style="--i: 10">last week</span></p>
@@ -204,7 +209,7 @@
               <dd>
                 <div class="sign-in win">
                   <span class="button">sign in</span>
-                  <svg class="fan" aria-hidden="true" width="72" height="83" viewBox="0 0 72 83" preserveAspectRatio="none" stroke="#aab1bd" stroke-width="1.5">
+                  <svg class="stroke-sketch fan" aria-hidden="true" width="72" height="83" viewBox="0 0 72 83" preserveAspectRatio="none" stroke-width="1.5">
                     <path class="draw" pathLength="1" d="M0 41.5C36 41.5 36 5.5 72 5.5" />
                     <path class="draw" pathLength="1" d="M0 41.5C36 41.5 36 23.5 72 23.5" />
                     <path class="draw" pathLength="1" d="M0 41.5C36 41.5 36 41.5 72 41.5" />
@@ -231,24 +236,24 @@
               <dd class="change">
                 <div>
                   <svg aria-hidden="true" width="62" height="60" viewBox="0 0 104 100" stroke-width="2.5">
-                    <path stroke="#aab1bd" d="M8.5 1.5h87a7 7 0 0 1 7 7v83a7 7 0 0 1-7 7h-87a7 7 0 0 1-7-7v-83a7 7 0 0 1 7-7zM2 18h100" />
-                    <rect stroke="#aab1bd" stroke-dasharray="5 4" stroke-linecap="butt" x="11" y="26" width="36" height="28" rx="2" /><path stroke="#5b6370" d="M29 34a6 6 0 1 1-6 6" />
-                    <rect stroke="#aab1bd" stroke-dasharray="5 4" stroke-linecap="butt" x="57" y="26" width="36" height="28" rx="2" /><path stroke="#5b6370" d="M75 34a6 6 0 1 1-6 6" />
-                    <rect stroke="#aab1bd" stroke-dasharray="5 4" stroke-linecap="butt" x="11" y="62" width="36" height="28" rx="2" /><path stroke="#5b6370" d="M29 70a6 6 0 1 1-6 6" />
-                    <rect stroke="#aab1bd" stroke-dasharray="5 4" stroke-linecap="butt" x="57" y="62" width="36" height="28" rx="2" /><path stroke="#5b6370" d="M75 70a6 6 0 1 1-6 6" />
+                    <path class="stroke-sketch" d="M8.5 1.5h87a7 7 0 0 1 7 7v83a7 7 0 0 1-7 7h-87a7 7 0 0 1-7-7v-83a7 7 0 0 1 7-7zM2 18h100" />
+                    <rect class="stroke-sketch" stroke-dasharray="5 4" stroke-linecap="butt" x="11" y="26" width="36" height="28" rx="2" /><path class="stroke-quiet" d="M29 34a6 6 0 1 1-6 6" />
+                    <rect class="stroke-sketch" stroke-dasharray="5 4" stroke-linecap="butt" x="57" y="26" width="36" height="28" rx="2" /><path class="stroke-quiet" d="M75 34a6 6 0 1 1-6 6" />
+                    <rect class="stroke-sketch" stroke-dasharray="5 4" stroke-linecap="butt" x="11" y="62" width="36" height="28" rx="2" /><path class="stroke-quiet" d="M29 70a6 6 0 1 1-6 6" />
+                    <rect class="stroke-sketch" stroke-dasharray="5 4" stroke-linecap="butt" x="57" y="62" width="36" height="28" rx="2" /><path class="stroke-quiet" d="M75 70a6 6 0 1 1-6 6" />
                   </svg>
                   <p>iframes</p>
                 </div>
-                <svg class="arrow" aria-hidden="true" width="30" height="12" viewBox="0 0 40 16" stroke="#1d4ed8" stroke-width="2.5">
+                <svg class="stroke-accent arrow" aria-hidden="true" width="30" height="12" viewBox="0 0 40 16" stroke-width="2.5">
                   <path class="draw" pathLength="1" d="M2 8h35M30 2l7 6-7 6" />
                 </svg>
                 <div>
                   <svg aria-hidden="true" width="62" height="60" viewBox="0 0 104 100" stroke-width="2.5">
-                    <path stroke="#1d4ed8" d="M8.5 1.5h87a7 7 0 0 1 7 7v83a7 7 0 0 1-7 7h-87a7 7 0 0 1-7-7v-83a7 7 0 0 1 7-7zM2 18h100" />
-                    <rect class="pop" style="--i: 9" fill="#1d4ed8" x="9" y="26" width="30" height="65" rx="2" />
-                    <rect class="pop" style="--i: 11" fill="#1d4ed8" x="43" y="26" width="52" height="30" rx="2" />
-                    <rect class="pop" style="--i: 13" fill="#1d4ed8" x="43" y="60" width="24" height="31" rx="2" />
-                    <rect class="pop" style="--i: 15" fill="#1d4ed8" x="71" y="60" width="24" height="31" rx="2" />
+                    <path class="stroke-accent" d="M8.5 1.5h87a7 7 0 0 1 7 7v83a7 7 0 0 1-7 7h-87a7 7 0 0 1-7-7v-83a7 7 0 0 1 7-7zM2 18h100" />
+                    <rect class="fill-accent pop" style="--i: 9" x="9" y="26" width="30" height="65" rx="2" />
+                    <rect class="fill-accent pop" style="--i: 11" x="43" y="26" width="52" height="30" rx="2" />
+                    <rect class="fill-accent pop" style="--i: 13" x="43" y="60" width="24" height="31" rx="2" />
+                    <rect class="fill-accent pop" style="--i: 15" x="71" y="60" width="24" height="31" rx="2" />
                   </svg>
                   <p class="win"><span class="sr-only">Now: </span>micro-frontends</p>
                 </div>
