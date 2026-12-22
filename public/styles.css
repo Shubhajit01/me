@@ -227,6 +227,18 @@ h2 {
   overflow-wrap: anywhere;
 }
 
+footer {
+  margin-top: 4rem;
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+footer svg {
+  display: inline-block;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+
 /* Experience */
 
 .job + .job {
