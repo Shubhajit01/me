@@ -579,11 +579,16 @@ dt button:focus-visible {
 
 /* Drawings: old and new bars */
 
+.bars {
+  padding-block: 0.25rem; /* The first bar is level with the first line of the label */
+}
+
 .bars p {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 1.75rem;
+  min-height: 1.25rem;
+  line-height: 1.25;
 }
 
 .bars p:first-child {
