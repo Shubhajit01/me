@@ -774,9 +774,10 @@ dt button:focus-visible {
   Animation, CSS only. Each drawing plays once when half of it is in view.
   On touch devices, it must be fully in view and 9rem above the bottom edge,
   because a phone can show its address bar there.
-  - New browsers: a scroll trigger starts a timed animation.
-  - Browsers with scroll timelines only: the animation follows the scroll.
-  - Other browsers, print and reduced motion: the finished drawing.
+  - The scroll sets --seen on the <dd> while the drawing is in view. It does nothing else.
+  - The animations are paused at their start. --seen lets them run on their own time.
+  - They play once: a finished animation stays finished when it is paused again.
+  - Browsers without scroll timelines, print and reduced motion: the finished drawing.
 */
 
 .bar,
@@ -791,6 +792,13 @@ dt button:focus-visible {
 svg .pop {
   transform-box: fill-box;
   transform-origin: center;
+}
+
+@keyframes seen {
+  from,
+  to {
+    --seen: 1;
+  }
 }
 
 @keyframes fill {
@@ -823,19 +831,16 @@ svg .pop {
     /*
       --edge: distance from the bottom edge. "lvh - svh" is the height of the browser bars
         that can hide: 0 on desktop. Some phone browsers report 0 too, so touch has a minimum.
-      --start: how much of the drawing must be in view to start the timed animation
-      --full: how much must be in view to complete the animation that follows the scroll
+      --start: how much of the drawing must be in view to start the animation
     */
     dd {
       --edge: calc(100lvh - 100svh);
       --start: 50%;
-      --full: 50%;
     }
     @media (pointer: coarse) {
       dd {
         --edge: max(9rem, 100lvh - 100svh + 3rem);
         --start: 100%;
-        --full: calc(100% + 8rem);
       }
     }
 
@@ -857,40 +862,25 @@ svg .pop {
       animation: draw 0.6s ease-out 0.05s both;
     }
 
-    @supports (timeline-trigger: --seen view() entry 50% exit 100%) {
-      dd {
-        timeline-trigger: --seen view(0px var(--edge)) entry var(--start) exit 100%;
-        trigger-scope: --seen;
-      }
-      .bar,
-      .bar + span,
-      .pop,
-      .fill,
-      .draw {
-        animation-trigger: --seen play-once;
-      }
+    dd {
+      animation: seen linear;
+      animation-timeline: view(0px var(--edge));
+      animation-range: entry var(--start) exit 100%;
     }
-
-    @supports not (timeline-trigger: --seen view() entry 50% exit 100%) {
-      dd {
-        view-timeline: --seen;
-        view-timeline-inset: 0px var(--edge);
-      }
+    .bar,
+    .bar + span,
+    .pop,
+    .fill,
+    .draw {
+      animation-play-state: paused;
+    }
+    @container style(--seen: 1) {
       .bar,
       .bar + span,
       .pop,
       .fill,
       .draw {
-        animation-duration: auto;
-        animation-delay: 0s;
-        animation-timeline: --seen;
-        animation-range: entry 0% entry var(--full);
-      }
-      .bar {
-        animation-range: entry 0% entry calc(var(--part, 1) * 0.8 * var(--full));
-      }
-      .bar + span {
-        animation-range: entry calc(var(--part, 1) * 0.8 * var(--full)) entry calc((var(--part, 1) * 0.8 + 0.2) * var(--full));
+        animation-play-state: running;
       }
     }
   }
