@@ -9,6 +9,8 @@ My portfolio: one HTML page and one CSS file. There is no JavaScript and no buil
 | `public/index.html` | All the text and drawings |
 | `public/styles.css` | All the styles and animations |
 | `public/avatar.*` | Profile picture: AVIF first, then WebP, then PNG |
+| `public/favicon.svg` | The "S" from Geist Mono as a path. It changes colour in dark mode |
+| `public/robots.txt`, `public/sitemap.xml` | For search engines |
 | `public/fonts/` | Geist Mono, hosted here |
 | `wrangler.jsonc` | Cloudflare Workers settings |
 
@@ -19,6 +21,10 @@ Edit `public/index.html`. Each achievement is one `<div class="row">` with a lab
 For a bar, `--part` on `<p class="win">` is the new value divided by the old value. For example, 3 days instead of 14 days is `--part: .214`.
 
 The Resume link is in a comment near the top of the page. Add the PDF to `public/`, then remove the comment marks.
+
+## Search engines
+
+When your job, city or skills change, also change the `<head>` of `public/index.html`: the title, the description, the keywords and the structured data (JSON-LD).
 
 ## Colours
 
@@ -32,6 +38,7 @@ These tools made the files:
 
 - `fonttools varLib.instancer` and `pyftsubset`: the font file
 - [Capsize](https://seek-oss.github.io/capsize/) `createFontStack`: the fallback fonts in `styles.css`
+- `fonttools` and [SVGO](https://svgo.dev): the favicon
 - [sharp](https://sharp.pixelplumbing.com): the AVIF, WebP and PNG profile pictures
 
 ## Preview and deploy
