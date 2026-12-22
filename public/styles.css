@@ -516,62 +516,15 @@ svg .pop {
   transform-origin: center;
 }
 
-@keyframes old-bar {
-  0% {
-    transform: scaleX(0);
-    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  30%,
-  100% {
-    transform: none;
-  }
-}
-
-@keyframes old-text {
-  0%,
-  22% {
-    opacity: 0;
-  }
-  35%,
-  100% {
-    opacity: 1;
-  }
-}
-
-/* The new bar starts as long as the old bar, then shrinks */
-@keyframes new-bar {
-  0%,
-  35% {
-    opacity: 0;
-    transform: scaleX(calc(1 / var(--part)));
-  }
-  45% {
-    opacity: 1;
-  }
-  48% {
-    transform: scaleX(calc(1 / var(--part)));
-    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes new-text {
-  0%,
-  80% {
-    opacity: 0;
-  }
-  95%,
-  100% {
-    opacity: 1;
-  }
-}
-
 @keyframes fill {
   from {
     transform: scaleX(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
   }
 }
 
@@ -590,17 +543,12 @@ svg .pop {
 
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: entry) {
+    /* Both bars grow at the same speed, so the shorter new bar finishes first */
     .bar {
-      animation: old-bar 2s linear both;
+      animation: fill calc(var(--part, 1) * 1.2s) linear 0.2s both;
     }
     .bar + span {
-      animation: old-text 2s linear both;
-    }
-    .win .bar {
-      animation-name: new-bar;
-    }
-    .win .bar + span {
-      animation-name: new-text;
+      animation: fade 0.3s ease-out calc(var(--part, 1) * 1.2s + 0.2s) both;
     }
     /* --i is the order of the part, --wait is a delay */
     .pop {
@@ -640,6 +588,12 @@ svg .pop {
         animation-delay: 0s;
         animation-timeline: --seen;
         animation-range: entry;
+      }
+      .bar {
+        animation-range: entry 0% entry calc(var(--part, 1) * 80%);
+      }
+      .bar + span {
+        animation-range: entry calc(var(--part, 1) * 80%) entry calc(var(--part, 1) * 80% + 20%);
       }
     }
   }
