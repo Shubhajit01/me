@@ -382,6 +382,7 @@ dt button:focus-visible {
 .details:popover-open {
   position: fixed;
   inset: auto 0 1rem;
+  max-height: calc(100dvh - 2rem);
   margin: 0 auto;
 }
 

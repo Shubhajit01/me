@@ -133,10 +133,12 @@
               </dd>
               <dd class="details" popover id="campaigns">
                 <h5>A form engine that runs on settings</h5>
+                <h6>Why</h6>
+                <p>Each campaign to collect data for Uber AI Solutions, a new business, took 2 weeks to start.</p>
                 <h6>What</h6>
-                <p>I designed and own a React engine that builds the screens for data-collection campaigns from a configuration.</p>
-                <h6>Why it matters</h6>
-                <p>The campaigns collect data for Uber AI Solutions, a new business that supplies AI data to other companies.</p>
+                <p>Design and own the engine that builds the campaign screens.</p>
+                <h6>How</h6>
+                <p>I built it in React, so that a configuration creates the screens.</p>
                 <h6>Result</h6>
                 <p class="win">A new campaign starts in 3 days, not 2 weeks.</p>
               </dd>
@@ -154,10 +156,12 @@
               </dd>
               <dd class="details" popover id="profiles">
                 <h5>1 request in place of many</h5>
+                <h6>Why</h6>
+                <p>A profile took 2 seconds to load.</p>
                 <h6>What</h6>
-                <p>I built a Node.js layer that gets identity, company directory and account status data at the same time, not one after the other.</p>
-                <h6>Why it matters</h6>
-                <p>It is also safe. If the access check fails, no data is shown.</p>
+                <p>Show identity, directory and account data in each profile, with secure access.</p>
+                <h6>How</h6>
+                <p>I built a Node.js layer that gets all the data at the same time, and shows none if the access check fails.</p>
                 <h6>Result</h6>
                 <p class="win">Profiles load in 800 ms, not 2 seconds.</p>
               </dd>
@@ -202,10 +206,12 @@
               </dd>
               <dd class="details" popover id="agent">
                 <h5>A chat that does the work of a form</h5>
+                <h6>Why</h6>
+                <p>People had to fill in a long form.</p>
                 <h6>What</h6>
-                <p>People talk to an AI agent and do not fill in a long form. The agent knows who is asking, and its answers appear live.</p>
+                <p>Replace the long form with a chat.</p>
                 <h6>How</h6>
-                <p>A Python workflow connects the chat to other systems. The actions follow fixed rules, so the AI does not improvise them.</p>
+                <p>I built an AI agent that knows who is asking, answers live and follows fixed rules.</p>
                 <h6>Result</h6>
                 <p class="win">A long form is now a quick, short chat.</p>
               </dd>
@@ -226,12 +232,14 @@
               </dd>
               <dd class="details" popover id="writing">
                 <h5>Writing help with a check for meaning</h5>
+                <h6>Why</h6>
+                <p>Not everyone can write notes that business stakeholders can read directly.</p>
                 <h6>What</h6>
-                <p>AI improves the text that people write, and also checks that the meaning is correct.</p>
+                <p>Turn rough notes into clear sentences, and check that the meaning is correct.</p>
                 <h6>How</h6>
-                <p>Separate models handle speed and quality. If a model fails, the system tries again or changes to a different model.</p>
-                <h6>Quality</h6>
-                <p>Browser tests cover the full flow, including the failures.</p>
+                <p>I used separate AI models for speed and quality, with a different model if one fails.</p>
+                <h6>Result</h6>
+                <p class="win">Browser tests cover the full flow, including the failures.</p>
               </dd>
             </div>
             <div class="row">
@@ -250,10 +258,12 @@
               </dd>
               <dd class="details" popover id="uploads">
                 <h5>Uploads that continue where they stopped</h5>
+                <h6>Why</h6>
+                <p>A lost network can stop a large upload.</p>
                 <h6>What</h6>
-                <p>I built uploads for media files of up to 3 GB. After a lost network, the upload tries again and continues.</p>
-                <h6>Why it matters</h6>
-                <p>People do not have to start a large upload again.</p>
+                <p>Support media files of up to 3 GB.</p>
+                <h6>How</h6>
+                <p>I built uploads that try again and continue where they stopped.</p>
                 <h6>Result</h6>
                 <p class="win">0 failures from lost networks, 0 damaged files.</p>
               </dd>
@@ -279,10 +289,12 @@
               </dd>
               <dd class="details" popover id="maps">
                 <h5>Open map data, ready to use</h5>
+                <h6>Why</h6>
+                <p>A campaign needed to track and show which streets a drive covered.</p>
                 <h6>What</h6>
-                <p>I turn raw OpenStreetMap data into map tiles, routing data and road networks.</p>
+                <p>Match GPS points to streets, which is hard because the points are not exact.</p>
                 <h6>How</h6>
-                <p>Each piece of road has an ID in MySQL. Roads that are near each other on the map are also near each other in the index.</p>
+                <p>I built PMTiles, Valhalla and GraphML data from OpenStreetMap, and indexed Hilbert-ordered road segment IDs in MySQL.</p>
                 <h6>Result</h6>
                 <p class="win">Each build has a version, and we can make it again.</p>
               </dd>
@@ -306,12 +318,14 @@
               </dd>
               <dd class="details" popover id="filters">
                 <h5>Filters in plain words</h5>
+                <h6>Why</h6>
+                <p>A plain sentence is simpler than a set of filters.</p>
                 <h6>What</h6>
-                <p>People write what they want to see, as they would say it. AI changes the sentence into filters.</p>
-                <h6>Why it matters</h6>
-                <p>Nobody has to learn how the filters work.</p>
-                <h6>My part</h6>
-                <p>This was my own initiative.</p>
+                <p>I saw the need, made a demo to show the improvement, and took it to production.</p>
+                <h6>How</h6>
+                <p>I built AI filters that understand what people write.</p>
+                <h6>Result</h6>
+                <p class="win">People write what they want to see, and AI sets the filters.</p>
               </dd>
             </div>
             <div class="row">
@@ -333,12 +347,14 @@
               </dd>
               <dd class="details" popover id="access">
                 <h5>Access rules that the code checks</h5>
+                <h6>Why</h6>
+                <p>The role of a person decides what they can see and do.</p>
                 <h6>What</h6>
-                <p>The role of a person decides what they can see and do. I made these rules type-safe.</p>
-                <h6>Why it matters</h6>
-                <p>A mistake in the rules shows while we write the code, not after the release.</p>
-                <h6>My part</h6>
-                <p>This was my own initiative.</p>
+                <p>I found the gap, and showed safer access rules in a demo.</p>
+                <h6>How</h6>
+                <p>I made the rules type-safe in production, so that the code checks them.</p>
+                <h6>Result</h6>
+                <p class="win">A mistake in the rules shows before the release, not after it.</p>
               </dd>
             </div>
           </dl>
@@ -362,10 +378,14 @@
               </dd>
               <dd class="details" popover id="calculations">
                 <h5>The same answer, much sooner</h5>
+                <h6>Why</h6>
+                <p>A critical calculation took more than 4 minutes.</p>
                 <h6>What</h6>
-                <p>I improved the algorithms behind a critical calculation.</p>
+                <p>I identified what to improve, and proved the gain with a demo.</p>
+                <h6>How</h6>
+                <p>I improved the algorithms, and put them in production.</p>
                 <h6>Result</h6>
-                <p class="win">It takes less than 30 seconds. Before, it took more than 4 minutes.</p>
+                <p class="win">It now takes less than 30 seconds.</p>
               </dd>
             </div>
             <div class="row">
@@ -381,10 +401,12 @@
               </dd>
               <dd class="details" popover id="platform">
                 <h5>A shared base for 5 teams</h5>
+                <h6>Why</h6>
+                <p>Each of 5 teams had to build the same flow, with the same constraints.</p>
                 <h6>What</h6>
-                <p>I built a micro-frontend platform. It replaced an older setup that put separate apps on a page with iframes.</p>
-                <h6>Why it matters</h6>
-                <p>Each team had to build the same flow, with the same constraints. Now they all use 1 library.</p>
+                <p>Replace the older setup, which used iframes.</p>
+                <h6>How</h6>
+                <p>I built a micro-frontend platform, so that all the teams use 1 library.</p>
                 <h6>Result</h6>
                 <p class="win">5 teams now release 40% faster.</p>
               </dd>
@@ -417,10 +439,12 @@
               </dd>
               <dd class="details" popover id="sign-in">
                 <h5>A sign-in SDK for all teams</h5>
+                <h6>Why</h6>
+                <p>More than 10 apps needed secure <span class="keep">sign-in</span>.</p>
                 <h6>What</h6>
-                <p>I built a common SDK that teams use to add <span class="keep">sign-in</span> to their apps. It works with more than 1 <span class="keep">sign-in</span> provider.</p>
-                <h6>Why it matters</h6>
-                <p>Teams do not build <span class="keep">sign-in</span> again, and access is secure in the same way everywhere.</p>
+                <p>Give all the teams 1 common way to add it.</p>
+                <h6>How</h6>
+                <p>I built an SDK that works with more than 1 <span class="keep">sign-in</span> provider.</p>
                 <h6>Result</h6>
                 <p class="win">10+ apps share 1 <span class="keep">sign-in</span> flow.</p>
               </dd>
@@ -441,10 +465,12 @@
               </dd>
               <dd class="details" popover id="migration">
                 <h5>1 component in place of many forms</h5>
+                <h6>Why</h6>
+                <p>Each part of each form was coded by hand, and the logic became too complicated.</p>
                 <h6>What</h6>
-                <p>On my own initiative, I wrote 1 component. It reads a schema, generates the complete form and gives back structured data.</p>
-                <h6>Why it matters</h6>
-                <p>Before, each part of each form was coded by hand, and the logic became too complicated.</p>
+                <p>Generate the complete form from a schema.</p>
+                <h6>How</h6>
+                <p>On my own initiative, I wrote 1 component that does this and gives back structured data.</p>
                 <h6>Result</h6>
                 <p class="win">The migration took 1 month, not 6.</p>
               </dd>
@@ -483,10 +509,12 @@
               </dd>
               <dd class="details" popover id="one-app">
                 <h5>From iframes to micro-frontends</h5>
+                <h6>Why</h6>
+                <p>The product showed separate screens in iframes.</p>
                 <h6>What</h6>
-                <p>The product showed separate screens in iframes. I pushed for a change to micro-frontends.</p>
-                <h6>My part</h6>
-                <p>This was my own initiative.</p>
+                <p>I proposed micro-frontends, with a demo that showed the difference.</p>
+                <h6>How</h6>
+                <p>I then made the change in production.</p>
                 <h6>Result</h6>
                 <p class="win">The product now feels fast, like 1 app.</p>
               </dd>
