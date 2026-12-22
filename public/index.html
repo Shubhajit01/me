@@ -232,8 +232,10 @@
               </dd>
               <dd class="details" popover id="writing">
                 <h5>Writing help with a check for meaning</h5>
+                <h6>Why</h6>
+                <p>Not everyone can write notes that business stakeholders can read directly.</p>
                 <h6>What</h6>
-                <p>Improve the text that people write, and check that the meaning is correct.</p>
+                <p>Turn rough notes into clear sentences, and check that the meaning is correct.</p>
                 <h6>How</h6>
                 <p>I used separate AI models for speed and quality, with a different model if one fails.</p>
                 <h6>Result</h6>
@@ -287,10 +289,12 @@
               </dd>
               <dd class="details" popover id="maps">
                 <h5>Open map data, ready to use</h5>
+                <h6>Why</h6>
+                <p>A campaign needed to track and show which streets a drive covered.</p>
                 <h6>What</h6>
-                <p>Make raw OpenStreetMap data ready for maps, routes and search.</p>
+                <p>Match GPS points to streets, which is hard because the points are not exact.</p>
                 <h6>How</h6>
-                <p>I turned it into map tiles, routing data and road networks, with an ID in MySQL for each piece of road.</p>
+                <p>I built PMTiles, Valhalla and GraphML data from OpenStreetMap, and indexed Hilbert-ordered road segment IDs in MySQL.</p>
                 <h6>Result</h6>
                 <p class="win">Each build has a version, and we can make it again.</p>
               </dd>
@@ -314,8 +318,12 @@
               </dd>
               <dd class="details" popover id="filters">
                 <h5>Filters in plain words</h5>
+                <h6>Why</h6>
+                <p>A plain sentence is simpler than a set of filters.</p>
+                <h6>What</h6>
+                <p>I saw the need, made a demo to show the improvement, and took it to production.</p>
                 <h6>How</h6>
-                <p>On my own initiative, I built AI filters that understand a plain sentence.</p>
+                <p>I built AI filters that understand what people write.</p>
                 <h6>Result</h6>
                 <p class="win">People write what they want to see, and AI sets the filters.</p>
               </dd>
@@ -341,8 +349,10 @@
                 <h5>Access rules that the code checks</h5>
                 <h6>Why</h6>
                 <p>The role of a person decides what they can see and do.</p>
+                <h6>What</h6>
+                <p>I found the gap, and showed safer access rules in a demo.</p>
                 <h6>How</h6>
-                <p>On my own initiative, I made these access rules type-safe.</p>
+                <p>I made the rules type-safe in production, so that the code checks them.</p>
                 <h6>Result</h6>
                 <p class="win">A mistake in the rules shows before the release, not after it.</p>
               </dd>
@@ -370,8 +380,10 @@
                 <h5>The same answer, much sooner</h5>
                 <h6>Why</h6>
                 <p>A critical calculation took more than 4 minutes.</p>
+                <h6>What</h6>
+                <p>I identified what to improve, and proved the gain with a demo.</p>
                 <h6>How</h6>
-                <p>I improved the algorithms behind it.</p>
+                <p>I improved the algorithms, and put them in production.</p>
                 <h6>Result</h6>
                 <p class="win">It now takes less than 30 seconds.</p>
               </dd>
@@ -499,8 +511,10 @@
                 <h5>From iframes to micro-frontends</h5>
                 <h6>Why</h6>
                 <p>The product showed separate screens in iframes.</p>
+                <h6>What</h6>
+                <p>I proposed micro-frontends, with a demo that showed the difference.</p>
                 <h6>How</h6>
-                <p>On my own initiative, I pushed for a change to micro-frontends.</p>
+                <p>I then made the change in production.</p>
                 <h6>Result</h6>
                 <p class="win">The product now feels fast, like 1 app.</p>
               </dd>
