@@ -251,6 +251,45 @@ footer svg {
   border-top: 1px solid var(--line);
 }
 
+/*
+  The company stays at the top while its achievements scroll.
+  The padding covers the focus outlines, and the negative margin removes its effect on the layout.
+*/
+.company {
+  margin: -0.75rem -0.5rem;
+  padding: 0.75rem 0.5rem;
+  background: var(--paper);
+}
+
+/* Not on very low windows, where it would cover too much */
+@media (min-height: 22rem) {
+  html {
+    scroll-padding-top: 8rem; /* Keyboard focus stays below the company */
+  }
+
+  .company {
+    position: sticky;
+    z-index: 2; /* Above the hover cells of the rows */
+    top: 0;
+  }
+
+  /* The rows fade out below the company */
+  .company::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1rem;
+    background: linear-gradient(var(--paper), transparent);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .company p {
+    font-size: 0.8125rem;
+  }
+}
+
 h3 {
   font-size: 1.125rem;
   font-weight: 600;
