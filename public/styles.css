@@ -710,7 +710,8 @@ dt button:focus-visible {
 }
 
 /*
-  Animation, CSS only. Each drawing plays once when it is fully in view.
+  Animation, CSS only. Each drawing plays once when it is clearly in view:
+  9rem above the bottom edge, because a phone can show its address bar there.
   - New browsers: a scroll trigger starts a timed animation.
   - Browsers with scroll timelines only: the animation follows the scroll.
   - Other browsers, print and reduced motion: the finished drawing.
@@ -775,9 +776,9 @@ svg .pop {
       animation: draw 0.6s ease-out 0.05s both;
     }
 
-    @supports (timeline-trigger: --seen view()) {
+    @supports (timeline-trigger: --seen view(0px 9rem)) {
       dd {
-        timeline-trigger: --seen view() contain;
+        timeline-trigger: --seen view(0px 9rem) contain;
         trigger-scope: --seen;
       }
       .bar,
@@ -789,9 +790,10 @@ svg .pop {
       }
     }
 
-    @supports not (timeline-trigger: --seen view()) {
+    @supports not (timeline-trigger: --seen view(0px 9rem)) {
       dd {
         view-timeline: --seen;
+        view-timeline-inset: 0px 9rem;
       }
       .bar,
       .bar + span,
@@ -801,13 +803,13 @@ svg .pop {
         animation-duration: auto;
         animation-delay: 0s;
         animation-timeline: --seen;
-        animation-range: entry;
+        animation-range: entry 0% entry calc(100% + 8rem);
       }
       .bar {
-        animation-range: entry 0% entry calc(var(--part, 1) * 80%);
+        animation-range: entry 0% entry calc(var(--part, 1) * (80% + 6rem));
       }
       .bar + span {
-        animation-range: entry calc(var(--part, 1) * 80%) entry calc(var(--part, 1) * 80% + 20%);
+        animation-range: entry calc(var(--part, 1) * (80% + 6rem)) entry calc(var(--part, 1) * (80% + 6rem) + 20% + 2rem);
       }
     }
   }
