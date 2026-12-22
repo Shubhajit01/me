@@ -34,6 +34,8 @@
   --sketch: #aab1bd;
   --accent: #1d4ed8;
   --on-accent: #fff;
+  --raised: #fff;
+  --shadow: 0 1px 2px rgb(22 24 29 / 0.06), 0 12px 32px rgb(22 24 29 / 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -45,6 +47,8 @@
     --sketch: #687180;
     --accent: #8caaff;
     --on-accent: #101216;
+    --raised: #1a1d23;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.5);
   }
 }
 
@@ -260,6 +264,7 @@ h4 {
 }
 
 .row {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem 3rem;
@@ -284,6 +289,214 @@ dd {
 .win {
   color: var(--accent);
   font-weight: 600;
+}
+
+/* Details of an achievement: open on hover, focus or tap */
+
+dt button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline dotted var(--sketch) 1px;
+  text-underline-offset: 5px;
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+dt button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.row:hover dt button {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+
+/* Covers the full row, so that all of it reacts to the mouse or a tap */
+.track {
+  position: absolute;
+  z-index: 1;
+  inset: -0.8125rem 0;
+  display: grid;
+}
+
+.track b {
+  display: flex;
+}
+
+.track i {
+  flex: 1;
+}
+
+.details {
+  --width: min(26rem, 100vw - 2rem);
+  box-sizing: border-box;
+  width: var(--width);
+  max-width: none;
+  padding: 1.375rem 1.5rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.details h5 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.details h6 {
+  margin: 1.125rem 0 0.1875rem;
+  color: var(--quiet);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.details h5 + h6 {
+  margin-top: 0.875rem;
+}
+
+.details p {
+  text-wrap: pretty;
+}
+
+.keep {
+  white-space: nowrap;
+}
+
+/* Phones, and browsers without anchor positioning: a sheet at the bottom */
+.details:popover-open {
+  position: fixed;
+  inset: auto 0 1rem;
+  margin: 0 auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /*
+    Browsers with "interestfor" open the popover on hover and focus.
+    In other browsers, :hover shows the same element.
+  */
+  dt button {
+    interest-delay: 0.05s 0s;
+  }
+
+  @supports not (interest-delay: 0s) {
+    .row:hover .details {
+      display: block;
+    }
+    /* A click keeps the details open. Then hover does not open more of them */
+    .experience:has(.details:popover-open) .details:not(:popover-open) {
+      display: none;
+    }
+    .details:not(:popover-open) {
+      position: absolute;
+      z-index: 2;
+      inset: calc(100% + 0.5rem) auto auto 0;
+      margin: 0;
+      pointer-events: none;
+    }
+  }
+
+  /* The cell below the mouse is the anchor, and the details follow it */
+  @supports (left: anchor(--pointer left)) and (anchor-scope: --pointer) {
+    .row {
+      anchor-scope: --pointer, --label;
+    }
+
+    dt button {
+      anchor-name: --label;
+    }
+
+    .track i:hover {
+      anchor-name: --pointer;
+    }
+
+    .details,
+    .details:popover-open,
+    .details:not(:popover-open) {
+      position: fixed;
+      position-anchor: --label;
+      inset: auto;
+      top: calc(anchor(--pointer bottom, anchor(--label bottom)) + 0.75rem);
+      left: min(anchor(--pointer right, anchor(--label left)) + 0.5rem, 100vw - var(--width) - 1rem);
+      margin: 0;
+      position-try-fallbacks: --above, --low;
+      pointer-events: none;
+    }
+
+    /* The browser corrects the scroll position only for this anchor */
+    .row:hover .details {
+      position-anchor: --pointer;
+    }
+
+    /* For small windows, where the details do not fit above or below the mouse */
+    @position-try --low {
+      top: auto;
+      bottom: 1rem;
+    }
+
+    @position-try --above {
+      top: auto;
+      bottom: calc(anchor(--pointer top, anchor(--label top)) + 0.75rem);
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* The long delay keeps the details in place while they fade out */
+  .details {
+    opacity: 0;
+    scale: 0.96;
+    transition:
+      opacity 0.12s,
+      scale 0.12s,
+      display 0.12s allow-discrete,
+      overlay 0.12s allow-discrete,
+      top 0s 1s,
+      bottom 0s 1s,
+      left 0s 1s;
+  }
+
+  .details:popover-open,
+  .row:hover .details {
+    opacity: 1;
+    scale: 1;
+  }
+
+  /* A spring that starts fast, so that the movement does not stop at each cell */
+  .row:hover .details {
+    --spring: linear(0, 0.292, 0.53, 0.713, 0.846, 0.935, 0.992, 1.024, 1.039, 1.043, 1.041, 1.035, 1.028, 1.021, 1.015, 1.01, 1.006, 1.003, 1.001, 1, 1);
+    transition:
+      opacity 0.15s,
+      scale 0.25s var(--spring),
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete,
+      top 0.7s var(--spring),
+      bottom 0.7s var(--spring),
+      left 0.7s var(--spring);
+  }
+
+  @starting-style {
+    .details:popover-open,
+    .row:hover .details {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
 }
 
 /* Drawings: colours, so that the SVGs follow the theme */

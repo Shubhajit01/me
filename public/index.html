@@ -107,6 +107,11 @@
         </ul>
       </section>
 
+      <!--
+        Each achievement is one "row": a label, a drawing and the details.
+        The details open on hover, focus or tap. The small elements in "track" are
+        hover cells. The details follow the cell below the mouse (see styles.css).
+      -->
       <section class="experience" aria-labelledby="experience">
         <h2 id="experience">Experience</h2>
         <article class="job">
@@ -115,24 +120,55 @@
           <h4>Made faster</h4>
           <dl>
             <div class="row">
-              <dt>Campaigns live 11 days sooner</dt>
+              <dt>
+                <button type="button" popovertarget="campaigns" popovertargetaction="show" interestfor="campaigns">
+                  Campaigns live 11 days sooner
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd class="bars">
                 <p><i class="bar"></i><span><span class="sr-only">Before: </span>2 weeks</span></p>
                 <p class="win" style="--part: .214"><i class="bar"></i><span><span class="sr-only">Now: </span>3 days</span></p>
               </dd>
+              <dd class="details" popover id="campaigns">
+                <h5>A form engine that runs on settings</h5>
+                <h6>What</h6>
+                <p>I designed and own a React engine that builds the screens for data-collection campaigns from a configuration.</p>
+                <h6>Result</h6>
+                <p class="win">A new campaign starts in 3 days, not 2 weeks.</p>
+              </dd>
             </div>
             <div class="row">
-              <dt>Profiles that load 2.5x faster</dt>
+              <dt>
+                <button type="button" popovertarget="profiles" popovertargetaction="show" interestfor="profiles">
+                  Profiles that load 2.5x faster
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd class="bars">
                 <p><i class="bar"></i><span><span class="sr-only">Before: </span>2 seconds</span></p>
                 <p class="win" style="--part: .4"><i class="bar"></i><span><span class="sr-only">Now: </span>800 ms</span></p>
+              </dd>
+              <dd class="details" popover id="profiles">
+                <h5>1 request in place of many</h5>
+                <h6>What</h6>
+                <p>I built a Node.js layer that gets identity, company directory and account status data at the same time, not one after the other.</p>
+                <h6>Why it matters</h6>
+                <p>It is also safe. If the access check fails, no data is shown.</p>
+                <h6>Result</h6>
+                <p class="win">Profiles load in 800 ms, not 2 seconds.</p>
               </dd>
             </div>
           </dl>
           <h4>Built</h4>
           <dl>
             <div class="row">
-              <dt>AI agent that made a long form disappear</dt>
+              <dt>
+                <button type="button" popovertarget="agent" popovertargetaction="show" interestfor="agent">
+                  AI agent that made a long form disappear
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd class="change">
                 <div>
                   <svg aria-hidden="true" width="62" height="60" viewBox="0 0 104 100">
@@ -161,9 +197,23 @@
                   <p class="win"><span class="sr-only">Now: </span>quick, short chat</p>
                 </div>
               </dd>
+              <dd class="details" popover id="agent">
+                <h5>A chat that does the work of a form</h5>
+                <h6>What</h6>
+                <p>People talk to an AI agent and do not fill in a long form. The agent knows who is asking, and its answers appear live.</p>
+                <h6>How</h6>
+                <p>A Python workflow connects the chat to other systems. The actions follow fixed rules, so the AI does not improvise them.</p>
+                <h6>Result</h6>
+                <p class="win">A long form is now a quick, short chat.</p>
+              </dd>
             </div>
             <div class="row">
-              <dt>AI that fixes your words and gets your meaning</dt>
+              <dt>
+                <button type="button" popovertarget="writing" popovertargetaction="show" interestfor="writing">
+                  AI that fixes your words and gets your meaning
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd>
                 <p><span class="typo">make this sentense more clear</span></p>
                 <p class="fixed win pop" style="--i: 6">
@@ -171,9 +221,23 @@
                   <svg class="stroke-accent" aria-hidden="true" width="16" height="14" viewBox="0 0 16 14" stroke-width="3"><path class="draw" pathLength="1" d="M2 7l4 5 8-10" /></svg>
                 </p>
               </dd>
+              <dd class="details" popover id="writing">
+                <h5>Writing help with a check for meaning</h5>
+                <h6>What</h6>
+                <p>AI improves the text that people write, and also checks that the meaning is correct.</p>
+                <h6>How</h6>
+                <p>Separate models handle speed and quality. If a model fails, the system tries again or changes to a different model.</p>
+                <h6>Quality</h6>
+                <p>Browser tests cover the full flow, including the failures.</p>
+              </dd>
             </div>
             <div class="row">
-              <dt>3 GB uploads that a lost network can’t stop</dt>
+              <dt>
+                <button type="button" popovertarget="uploads" popovertargetaction="show" interestfor="uploads">
+                  3 GB uploads that a lost network can’t stop
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd>
                 <div class="upload">
                   <i class="fill"></i><i class="lost pop" style="--i: 12"></i><i class="fill" style="--wait: 1.1s"></i>
@@ -181,9 +245,23 @@
                 </div>
                 <p class="win">0 failures, 0 damaged files</p>
               </dd>
+              <dd class="details" popover id="uploads">
+                <h5>Uploads that continue where they stopped</h5>
+                <h6>What</h6>
+                <p>I built uploads for media files of up to 3 GB. After a lost network, the upload tries again and continues.</p>
+                <h6>Why it matters</h6>
+                <p>People do not have to start a large upload again.</p>
+                <h6>Result</h6>
+                <p class="win">0 failures from lost networks, 0 damaged files.</p>
+              </dd>
             </div>
             <div class="row">
-              <dt>Raw street maps made searchable</dt>
+              <dt>
+                <button type="button" popovertarget="maps" popovertargetaction="show" interestfor="maps">
+                  Raw street maps made searchable
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd>
                 <svg aria-hidden="true" width="240" height="76" viewBox="0 0 240 76" stroke-width="3">
                   <path class="stroke-line" d="M0 22L50 8 104 14 160 26 240 50M50 8L62 44 56 76M104 14L112 56 118 76M160 26L152 0M160 26L176 76M112 56L170 60 240 72M62 44L0 40M204 39L196 0" />
@@ -196,12 +274,26 @@
                 </svg>
                 <p class="win">versioned and repeatable</p>
               </dd>
+              <dd class="details" popover id="maps">
+                <h5>Open map data, ready to use</h5>
+                <h6>What</h6>
+                <p>I turn raw OpenStreetMap data into map tiles, routing data and road networks.</p>
+                <h6>How</h6>
+                <p>Each piece of road has an ID in MySQL. Roads that are near each other on the map are also near each other in the index.</p>
+                <h6>Result</h6>
+                <p class="win">Each build has a version, and we can make it again.</p>
+              </dd>
             </div>
           </dl>
           <h4>My initiatives</h4>
           <dl>
             <div class="row">
-              <dt>Just ask, and AI sets the filters</dt>
+              <dt>
+                <button type="button" popovertarget="filters" popovertargetaction="show" interestfor="filters">
+                  Just ask, and AI sets the filters
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd>
                 <p class="search">
                   <svg class="stroke-quiet" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" stroke-width="2"><circle cx="6" cy="6" r="4.5" /><path d="M9.5 9.5L13 13" /></svg>
@@ -209,9 +301,23 @@
                 </p>
                 <p class="filters"><span class="pop" style="--i: 6">new</span> <span class="pop" style="--i: 10">last week</span></p>
               </dd>
+              <dd class="details" popover id="filters">
+                <h5>Filters in plain words</h5>
+                <h6>What</h6>
+                <p>People write what they want to see, as they would say it. AI changes the sentence into filters.</p>
+                <h6>Why it matters</h6>
+                <p>Nobody has to learn how the filters work.</p>
+                <h6>My part</h6>
+                <p>This was my own initiative.</p>
+              </dd>
             </div>
             <div class="row">
-              <dt>Access mistakes caught before release</dt>
+              <dt>
+                <button type="button" popovertarget="access" popovertargetaction="show" interestfor="access">
+                  Access mistakes caught before release
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd>
                 <div class="roles">
                   <ul>
@@ -221,6 +327,15 @@
                   </ul>
                   <p class="win">access by role</p>
                 </div>
+              </dd>
+              <dd class="details" popover id="access">
+                <h5>Access rules that the code checks</h5>
+                <h6>What</h6>
+                <p>The role of a person decides what they can see and do. I made these rules type-safe.</p>
+                <h6>Why it matters</h6>
+                <p>A mistake in the rules shows while we write the code, not after the release.</p>
+                <h6>My part</h6>
+                <p>This was my own initiative.</p>
               </dd>
             </div>
           </dl>
@@ -232,24 +347,53 @@
           <h4>Made faster</h4>
           <dl>
             <div class="row">
-              <dt>Critical calculations, 8x faster</dt>
+              <dt>
+                <button type="button" popovertarget="calculations" popovertargetaction="show" interestfor="calculations">
+                  Critical calculations, 8x faster
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd class="bars">
                 <p><i class="bar"></i><span><span class="sr-only">Before: </span>4 minutes</span></p>
                 <p class="win" style="--part: .125"><i class="bar"></i><span><span class="sr-only">Now: </span>under 30 seconds</span></p>
               </dd>
+              <dd class="details" popover id="calculations">
+                <h5>The same answer, much sooner</h5>
+                <h6>What</h6>
+                <p>I improved the algorithms behind a critical calculation.</p>
+                <h6>Result</h6>
+                <p class="win">It takes less than 30 seconds. Before, it took more than 4 minutes.</p>
+              </dd>
             </div>
             <div class="row">
-              <dt>1 platform that sped up 5 teams</dt>
+              <dt>
+                <button type="button" popovertarget="platform" popovertargetaction="show" interestfor="platform">
+                  1 platform that sped up 5 teams
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd class="bars">
                 <p><i class="bar"></i></p>
                 <p class="win" style="--part: .6"><i class="bar"></i><span><span class="sr-only">Now: </span>40% faster</span></p>
+              </dd>
+              <dd class="details" popover id="platform">
+                <h5>A shared base for 5 teams</h5>
+                <h6>What</h6>
+                <p>I built a micro-frontend platform. It replaced an older setup that put separate apps on a page with iframes.</p>
+                <h6>Result</h6>
+                <p class="win">5 teams now release 40% faster.</p>
               </dd>
             </div>
           </dl>
           <h4>Built</h4>
           <dl>
             <div class="row">
-              <dt>Sign-in built once, reused by many teams</dt>
+              <dt>
+                <button type="button" popovertarget="sign-in" popovertargetaction="show" interestfor="sign-in">
+                  Sign-in built once, reused by many teams
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd>
                 <div class="sign-in win">
                   <span class="button">shared SDK</span>
@@ -266,19 +410,47 @@
                 </div>
                 <p class="win">1 sign-in flow for 10+ apps</p>
               </dd>
+              <dd class="details" popover id="sign-in">
+                <h5>A sign-in SDK for all teams</h5>
+                <h6>What</h6>
+                <p>I built a common SDK that teams use to add <span class="keep">sign-in</span> to their apps. It works with more than 1 <span class="keep">sign-in</span> provider.</p>
+                <h6>Why it matters</h6>
+                <p>Teams do not build <span class="keep">sign-in</span> again, and access is secure in the same way everywhere.</p>
+                <h6>Result</h6>
+                <p class="win">10+ apps share 1 <span class="keep">sign-in</span> flow.</p>
+              </dd>
             </div>
           </dl>
           <h4>My initiatives</h4>
           <dl>
             <div class="row">
-              <dt>Half a year of migration, done in 1 month</dt>
+              <dt>
+                <button type="button" popovertarget="migration" popovertargetaction="show" interestfor="migration">
+                  Half a year of migration, done in 1 month
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd class="bars">
                 <p><i class="bar"></i><span><span class="sr-only">Before: </span>6 months</span></p>
                 <p class="win" style="--part: .167"><i class="bar"></i><span><span class="sr-only">Now: </span>1 month</span></p>
               </dd>
+              <dd class="details" popover id="migration">
+                <h5>A form that made the move faster</h5>
+                <h6>What</h6>
+                <p>I built a form that is made from a configuration, to help move work from an old system to the new one.</p>
+                <h6>My part</h6>
+                <p>This was my own initiative.</p>
+                <h6>Result</h6>
+                <p class="win">The migration took 1 month, not 6.</p>
+              </dd>
             </div>
             <div class="row">
-              <dt>Separate screens that now feel like 1 fast app</dt>
+              <dt>
+                <button type="button" popovertarget="one-app" popovertargetaction="show" interestfor="one-app">
+                  Separate screens that now feel like 1 fast app
+                  <span class="track"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </button>
+              </dt>
               <dd class="change">
                 <div>
                   <svg aria-hidden="true" width="62" height="60" viewBox="0 0 104 100" stroke-width="2.5">
@@ -303,6 +475,15 @@
                   </svg>
                   <p class="win"><span class="sr-only">Now: </span>micro-frontends</p>
                 </div>
+              </dd>
+              <dd class="details" popover id="one-app">
+                <h5>From iframes to micro-frontends</h5>
+                <h6>What</h6>
+                <p>The product showed separate screens in iframes. I pushed for a change to micro-frontends.</p>
+                <h6>My part</h6>
+                <p>This was my own initiative.</p>
+                <h6>Result</h6>
+                <p class="win">The product now feels fast, like 1 app.</p>
               </dd>
             </div>
           </dl>

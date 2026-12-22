@@ -20,6 +20,12 @@ Edit `public/index.html`. Each achievement is one `<div class="row">` with a lab
 
 For a bar, `--part` on `<p class="win">` is the new value divided by the old value. For example, 3 days instead of 14 days is `--part: .214`.
 
+### Details of an achievement
+
+Each row also has a `<dd class="details">`: a title (`<h5>`), then small labels (`<h6>`) with text. It opens on hover, focus or tap.
+
+It follows the mouse with CSS only. The `<i>` elements in `track` are 32 x 3 invisible cells over the row. The cell below the mouse becomes the CSS anchor, and the details move to it with a spring curve that [Motion](https://motion.dev) calculated. For a new row, copy a full row and change the `id`, `popovertarget` and `interestfor` values.
+
 The Resume link is in a comment near the top of the page. Add the PDF to `public/`, then remove the comment marks.
 
 ## Search engines
