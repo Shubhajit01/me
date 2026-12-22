@@ -1,6 +1,6 @@
 # me
 
-My portfolio: one HTML page and one CSS file. There is no JavaScript and no build step.
+My portfolio: one HTML page and one CSS file. There is no build step. The only JavaScript is the visit counter (see Visits), and the page works without it.
 
 ## Files
 
@@ -34,6 +34,10 @@ The Resume link is in a comment near the top of the page. Add the PDF to `public
 ## Search engines
 
 When your job, city or skills change, also change the `<head>` of `public/index.html`: the title, the description, the keywords and the structured data (JSON-LD).
+
+## Visits
+
+[Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics) counts the visits. The script is at the end of `public/index.html`. Its token is public, not a secret. It does not count clicks on links.
 
 ## Colours
 
