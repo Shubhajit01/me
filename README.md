@@ -9,7 +9,7 @@ My portfolio: one HTML page and one CSS file. There is no JavaScript and no buil
 | `public/index.html` | All the text and drawings |
 | `public/styles.css` | All the styles and animations |
 | `public/avatar.*` | Profile picture: AVIF first, then WebP, then PNG |
-| `public/favicon.svg` | The "S" from Geist Mono as a path. It changes colour in dark mode |
+| `public/favicon.svg` | A blue squircle with the white "S" from Geist Mono, as paths |
 | `public/robots.txt`, `public/sitemap.xml` | For search engines |
 | `public/fonts/` | Geist Mono, hosted here |
 | `wrangler.jsonc` | Cloudflare Workers settings |
