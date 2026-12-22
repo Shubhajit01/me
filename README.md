@@ -16,7 +16,7 @@ My portfolio: one HTML page and one CSS file. There is no JavaScript and no buil
 
 Edit `public/index.html`. Each achievement is one `<div class="row">` with a label (`<dt>`) and a drawing (`<dd>`).
 
-For a bar, `--part` is the new value divided by the old value. For example, 3 days instead of 14 days is `--part: .214`.
+For a bar, `--part` on `<p class="win">` is the new value divided by the old value. For example, 3 days instead of 14 days is `--part: .214`.
 
 The Resume link is in a comment near the top of the page. Add the PDF to `public/`, then remove the comment marks.
 
