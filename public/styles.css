@@ -500,6 +500,22 @@ dt button:focus-visible {
       position-anchor: --pointer;
     }
 
+    /*
+      Sideways, the cell below the mouse only sets its number, --x. A move with
+      "translate" has no stop at each cell, and Firefox animates it too.
+    */
+    .row {
+      --x: 0;
+      --row: min(40rem, 100vw - 3rem);
+    }
+
+    .details,
+    .details:popover-open,
+    .details:not(:popover-open) {
+      left: anchor(--label left);
+      translate: min(var(--x) * var(--row) / 32 + 0.5rem, 50vw + var(--row) / 2 - var(--width) - 1rem);
+    }
+
     /* For small windows, where the details do not fit above or below the mouse */
     @position-try --low {
       top: auto;
@@ -525,7 +541,8 @@ dt button:focus-visible {
       overlay 0.12s allow-discrete,
       top 0s 1s,
       bottom 0s 1s,
-      left 0s 1s;
+      left 0s 1s,
+      translate 0s 1s;
   }
 
   .details:popover-open,
@@ -544,7 +561,8 @@ dt button:focus-visible {
       overlay 0.15s allow-discrete,
       top 0.7s var(--spring),
       bottom 0.7s var(--spring),
-      left 0.7s var(--spring);
+      left 0.7s var(--spring),
+      translate 0.7s var(--spring);
   }
 
   @starting-style {
@@ -555,6 +573,40 @@ dt button:focus-visible {
     }
   }
 }
+
+/* The number of the cell below the mouse */
+.row:has(.track i:nth-child(1):hover) { --x: 1; }
+.row:has(.track i:nth-child(2):hover) { --x: 2; }
+.row:has(.track i:nth-child(3):hover) { --x: 3; }
+.row:has(.track i:nth-child(4):hover) { --x: 4; }
+.row:has(.track i:nth-child(5):hover) { --x: 5; }
+.row:has(.track i:nth-child(6):hover) { --x: 6; }
+.row:has(.track i:nth-child(7):hover) { --x: 7; }
+.row:has(.track i:nth-child(8):hover) { --x: 8; }
+.row:has(.track i:nth-child(9):hover) { --x: 9; }
+.row:has(.track i:nth-child(10):hover) { --x: 10; }
+.row:has(.track i:nth-child(11):hover) { --x: 11; }
+.row:has(.track i:nth-child(12):hover) { --x: 12; }
+.row:has(.track i:nth-child(13):hover) { --x: 13; }
+.row:has(.track i:nth-child(14):hover) { --x: 14; }
+.row:has(.track i:nth-child(15):hover) { --x: 15; }
+.row:has(.track i:nth-child(16):hover) { --x: 16; }
+.row:has(.track i:nth-child(17):hover) { --x: 17; }
+.row:has(.track i:nth-child(18):hover) { --x: 18; }
+.row:has(.track i:nth-child(19):hover) { --x: 19; }
+.row:has(.track i:nth-child(20):hover) { --x: 20; }
+.row:has(.track i:nth-child(21):hover) { --x: 21; }
+.row:has(.track i:nth-child(22):hover) { --x: 22; }
+.row:has(.track i:nth-child(23):hover) { --x: 23; }
+.row:has(.track i:nth-child(24):hover) { --x: 24; }
+.row:has(.track i:nth-child(25):hover) { --x: 25; }
+.row:has(.track i:nth-child(26):hover) { --x: 26; }
+.row:has(.track i:nth-child(27):hover) { --x: 27; }
+.row:has(.track i:nth-child(28):hover) { --x: 28; }
+.row:has(.track i:nth-child(29):hover) { --x: 29; }
+.row:has(.track i:nth-child(30):hover) { --x: 30; }
+.row:has(.track i:nth-child(31):hover) { --x: 31; }
+.row:has(.track i:nth-child(32):hover) { --x: 32; }
 
 /* Drawings: colours, so that the SVGs follow the theme */
 
