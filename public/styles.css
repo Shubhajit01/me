@@ -193,6 +193,12 @@ h2 {
   line-height: 1.4;
 }
 
+.logos {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
