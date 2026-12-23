@@ -1161,8 +1161,9 @@ html:has(.ask[open]) {
   }
 }
 
-/* It comes after a moment, so that the name is read first */
-.ask {
+/* It comes after a moment, so that the name is read first. "back": a recruiter who comes back */
+.ask,
+.back .hire {
   animation: ask 0.3s ease-out 1.5s backwards;
 }
 
