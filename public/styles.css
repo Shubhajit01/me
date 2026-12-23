@@ -620,11 +620,14 @@ dt button::after {
 
   /*
     With the mouse: the script in index.html sets --x and --y, the position of the mouse.
-    The details go below it, or above it (.up) in the lower half of the window, and stay in the window.
+    The details go below it, or above it (.up) in the lower half of the window. They stay in the
+    window, and do not go left of the page content, also when the size of the window changes.
+    If they stay open without the mouse, they keep their place. Only the keyboard uses the label.
   */
-  .row:hover .details[style] {
+  .row:is(:hover, :not(:has(:focus-visible))) .details[style] {
     --gap: 0.75rem;
-    --left: min(var(--x) + var(--gap), 100vw - 100% - 1rem);
+    --content: max(50vw - 20rem, 1.5rem); /* The left edge of the page content */
+    --left: min(max(var(--x) + var(--gap), var(--content)), 100vw - 100% - 1rem);
     --top: clamp(1rem, var(--y) + var(--gap), 100vh - 100% - 1rem);
     position: fixed;
     inset: 0 auto auto 0;
@@ -634,7 +637,7 @@ dt button::after {
     pointer-events: none;
   }
 
-  .row:hover .details[style].up {
+  .row .details[style].up {
     --top: max(1rem, var(--y) - 100% - var(--gap));
   }
 
@@ -658,6 +661,15 @@ dt button::after {
       bottom 0s 1s,
       left 0s 1s,
       transform 0s 1s;
+  }
+
+  /* While they are open, there is no delay, because each resize would start it again */
+  .details:popover-open {
+    transition:
+      opacity 0.15s,
+      scale 0.15s,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
   }
 
   .details:popover-open,
