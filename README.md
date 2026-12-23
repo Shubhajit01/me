@@ -6,18 +6,19 @@ My portfolio: one HTML page and one CSS file. There is no build step. The only J
 
 | File | What it is |
 | :-- | :-- |
-| `public/index.html` | All the text and drawings |
+| `public/index.html` | All the text, drawings and logos |
 | `public/styles.css` | All the styles and animations |
 | `public/avatar.*` | Profile picture: AVIF first, then WebP, then PNG |
 | `public/favicon.svg` | A blue squircle with the white "S" from Geist Mono, as paths |
-| `public/logos.svg` | The logos in Skills and Tools: 1 `<symbol>` for each, from SVG Logos and Simple Icons (CC0) and Material Icon Theme (MIT) |
 | `public/robots.txt`, `public/sitemap.xml` | For search engines |
 | `public/fonts/` | Geist Mono, hosted here |
 | `wrangler.jsonc` | Cloudflare Workers settings |
 
 ## Change the content
 
-For a new skill, copy a chip. If it has a logo, add a `<symbol>` to `public/logos.svg` and use its `id`. Do not use gradients (Safari does not draw them from a separate file). Use `currentColor` for a black logo.
+For a new skill, copy a chip. If it has a logo, minify it with [SVGO](https://svgo.dev), add it as a `<symbol>` to `<svg class="logos">` at the top of the page, and use its `id`. The logos are in the page, not in a separate file, so that they show at the same time as the text. Use `currentColor` for a black logo.
+
+The logos come from SVG Logos and Simple Icons (CC0) and Material Icon Theme (MIT).
 
 Edit `public/index.html`. Each achievement is one `<div class="row">` with a label (`<dt>`) and a drawing (`<dd>`).
 
