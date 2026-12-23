@@ -1,6 +1,6 @@
 # me
 
-My portfolio: one HTML page and one CSS file. There is no build step. The only JavaScript is the visit counter (see Visits) and one line that remembers an answer (see Recruiter question). The page works without both.
+My portfolio: one HTML page and one CSS file. There is no build step. It has two one-line scripts (see Details of an achievement, and Recruiter question) and the visit counter (see Visits). The page works without all of them.
 
 ## Files
 
@@ -28,7 +28,7 @@ For a bar, `--part` on `<p class="win">` is the new value divided by the old val
 
 Each row also has a `<dd class="details">`: a title (`<h5>`), then Why (the situation), What (the task), How (the action) and Result (`<h6>`), with 1 short sentence each. Leave out a part that you do not know. It opens on hover, focus or tap.
 
-It follows the mouse with CSS only. The `<i>` elements in `track` are 32 x 3 invisible cells over the row. The cell below the mouse sets its number in `--x` for the move sideways, and becomes the CSS anchor for the position above or below the mouse. The details move with a spring curve that [Motion](https://motion.dev) calculated. For a new row, copy a full row and change the `id`, `popovertarget` and `interestfor` values.
+It follows the mouse. A small script at the end of `public/index.html` gives the position of the mouse to CSS as `--x` and `--y`, at most one time for each frame (`requestAnimationFrame`). CSS does all the movement, with a spring curve that [Motion](https://motion.dev) calculated. Without JavaScript, the details open next to the label. For a new row, copy a full row and change the `id`, `popovertarget` and `interestfor` values.
 
 The Resume link is in a comment near the top of the page. Add the PDF to `public/`, then remove the comment marks.
 

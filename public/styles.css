@@ -447,19 +447,11 @@ dt button:focus-visible {
 }
 
 /* Covers the full row, so that all of it reacts to the mouse or a tap */
-.track {
+dt button::after {
+  content: "";
   position: absolute;
   z-index: 1;
   inset: -0.8125rem 0;
-  display: grid;
-}
-
-.track b {
-  display: flex;
-}
-
-.track i {
-  flex: 1;
 }
 
 .details {
@@ -540,18 +532,14 @@ dt button:focus-visible {
     }
   }
 
-  /* The cell below the mouse is the anchor, and the details follow it */
-  @supports (left: anchor(--pointer left)) and (anchor-scope: --pointer) {
+  /* With the keyboard, or without JavaScript: below or above the label */
+  @supports (left: anchor(--label left)) and (anchor-scope: --label) {
     .row {
-      anchor-scope: --pointer, --label;
+      anchor-scope: --label;
     }
 
     dt button {
       anchor-name: --label;
-    }
-
-    .track i:hover {
-      anchor-name: --pointer;
     }
 
     .details,
@@ -560,35 +548,14 @@ dt button:focus-visible {
       position: fixed;
       position-anchor: --label;
       inset: auto;
-      top: calc(anchor(--pointer bottom, anchor(--label bottom)) + 0.75rem);
-      left: min(anchor(--pointer right, anchor(--label left)) + 0.5rem, 100vw - var(--width) - 1rem);
+      top: calc(anchor(--label bottom) + 0.75rem);
+      left: min(anchor(--label left) + 0.5rem, 100vw - var(--width) - 1rem);
       margin: 0;
       position-try-fallbacks: --above, --low;
       pointer-events: none;
     }
 
-    /* The browser corrects the scroll position only for this anchor */
-    .row:hover .details {
-      position-anchor: --pointer;
-    }
-
-    /*
-      Sideways, the cell below the mouse only sets its number, --x. A move with
-      "translate" has no stop at each cell, and Firefox animates it too.
-    */
-    .row {
-      --x: 0;
-      --row: calc(min(40rem, 100vw - 3rem) - var(--indent)); /* The width of the row */
-    }
-
-    .details,
-    .details:popover-open,
-    .details:not(:popover-open) {
-      left: anchor(--label left);
-      translate: min(var(--x) * var(--row) / 32 + 0.5rem, 50vw + (var(--row) - var(--indent)) / 2 - var(--width) - 1rem);
-    }
-
-    /* For small windows, where the details do not fit above or below the mouse */
+    /* For small windows, where the details do not fit above or below the label */
     @position-try --low {
       top: auto;
       bottom: 1rem;
@@ -596,8 +563,30 @@ dt button:focus-visible {
 
     @position-try --above {
       top: auto;
-      bottom: calc(anchor(--pointer top, anchor(--label top)) + 0.75rem);
+      bottom: calc(anchor(--label top) + 0.75rem);
     }
+  }
+
+  /*
+    With the mouse: the script in index.html sets --x and --y, the position of the mouse.
+    The details go below it, or above it (.up) in the lower half of the window, and stay in the window.
+  */
+  .row:hover .details[style] {
+    --gap: 0.75rem;
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0;
+    position-try-fallbacks: none;
+    translate:
+      min(var(--x) + var(--gap), 100vw - 100% - 1rem)
+      clamp(1rem, var(--y) + var(--gap), 100vh - 100% - 1rem);
+    pointer-events: none;
+  }
+
+  .row:hover .details[style].up {
+    translate:
+      min(var(--x) + var(--gap), 100vw - 100% - 1rem)
+      max(1rem, var(--y) - 100% - var(--gap));
   }
 }
 
@@ -623,7 +612,7 @@ dt button:focus-visible {
     scale: 1;
   }
 
-  /* A spring that starts fast, so that the movement does not stop at each cell */
+  /* A spring that starts fast. Only "translate" moves, so there is no layout work */
   .row:hover .details {
     --spring: linear(0, 0.292, 0.53, 0.713, 0.846, 0.935, 0.992, 1.024, 1.039, 1.043, 1.041, 1.035, 1.028, 1.021, 1.015, 1.01, 1.006, 1.003, 1.001, 1, 1);
     transition:
@@ -631,9 +620,6 @@ dt button:focus-visible {
       scale 0.25s var(--spring),
       display 0.15s allow-discrete,
       overlay 0.15s allow-discrete,
-      top 0.7s var(--spring),
-      bottom 0.7s var(--spring),
-      left 0.7s var(--spring),
       translate 0.7s var(--spring);
   }
 
@@ -645,40 +631,6 @@ dt button:focus-visible {
     }
   }
 }
-
-/* The number of the cell below the mouse */
-.row:has(.track i:nth-child(1):hover) { --x: 1; }
-.row:has(.track i:nth-child(2):hover) { --x: 2; }
-.row:has(.track i:nth-child(3):hover) { --x: 3; }
-.row:has(.track i:nth-child(4):hover) { --x: 4; }
-.row:has(.track i:nth-child(5):hover) { --x: 5; }
-.row:has(.track i:nth-child(6):hover) { --x: 6; }
-.row:has(.track i:nth-child(7):hover) { --x: 7; }
-.row:has(.track i:nth-child(8):hover) { --x: 8; }
-.row:has(.track i:nth-child(9):hover) { --x: 9; }
-.row:has(.track i:nth-child(10):hover) { --x: 10; }
-.row:has(.track i:nth-child(11):hover) { --x: 11; }
-.row:has(.track i:nth-child(12):hover) { --x: 12; }
-.row:has(.track i:nth-child(13):hover) { --x: 13; }
-.row:has(.track i:nth-child(14):hover) { --x: 14; }
-.row:has(.track i:nth-child(15):hover) { --x: 15; }
-.row:has(.track i:nth-child(16):hover) { --x: 16; }
-.row:has(.track i:nth-child(17):hover) { --x: 17; }
-.row:has(.track i:nth-child(18):hover) { --x: 18; }
-.row:has(.track i:nth-child(19):hover) { --x: 19; }
-.row:has(.track i:nth-child(20):hover) { --x: 20; }
-.row:has(.track i:nth-child(21):hover) { --x: 21; }
-.row:has(.track i:nth-child(22):hover) { --x: 22; }
-.row:has(.track i:nth-child(23):hover) { --x: 23; }
-.row:has(.track i:nth-child(24):hover) { --x: 24; }
-.row:has(.track i:nth-child(25):hover) { --x: 25; }
-.row:has(.track i:nth-child(26):hover) { --x: 26; }
-.row:has(.track i:nth-child(27):hover) { --x: 27; }
-.row:has(.track i:nth-child(28):hover) { --x: 28; }
-.row:has(.track i:nth-child(29):hover) { --x: 29; }
-.row:has(.track i:nth-child(30):hover) { --x: 30; }
-.row:has(.track i:nth-child(31):hover) { --x: 31; }
-.row:has(.track i:nth-child(32):hover) { --x: 32; }
 
 /* Drawings: colours, so that the SVGs follow the theme */
 
