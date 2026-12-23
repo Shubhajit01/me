@@ -498,6 +498,57 @@ dt button::after {
   white-space: nowrap;
 }
 
+/* Close button: on the recruiter card, and on the details if there is no mouse */
+.close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--quiet);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--ink);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .details .close {
+    display: none;
+  }
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+  .details h5 {
+    margin-right: 2.25rem;
+  }
+
+  /*
+    While the details are open, a tap outside only closes them. It does not open others.
+    The browser closes them before it handles the tap, so the labels stay off for a moment.
+  */
+  dt button {
+    transition: pointer-events 0s 0.3s allow-discrete;
+  }
+
+  .experience:has(.details:popover-open) dt button {
+    pointer-events: none;
+    transition: none;
+  }
+}
+
 /* Phones, and browsers without anchor positioning: a sheet at the bottom */
 .details:popover-open {
   position: fixed;
@@ -573,20 +624,23 @@ dt button::after {
   */
   .row:hover .details[style] {
     --gap: 0.75rem;
+    --left: min(var(--x) + var(--gap), 100vw - 100% - 1rem);
+    --top: clamp(1rem, var(--y) + var(--gap), 100vh - 100% - 1rem);
     position: fixed;
     inset: 0 auto auto 0;
     margin: 0;
     position-try-fallbacks: none;
-    translate:
-      min(var(--x) + var(--gap), 100vw - 100% - 1rem)
-      clamp(1rem, var(--y) + var(--gap), 100vh - 100% - 1rem);
+    transform: translate3d(var(--left), var(--top), 0) scale(var(--size, 1));
     pointer-events: none;
   }
 
   .row:hover .details[style].up {
-    translate:
-      min(var(--x) + var(--gap), 100vw - 100% - 1rem)
-      max(1rem, var(--y) - 100% - var(--gap));
+    --top: max(1rem, var(--y) - 100% - var(--gap));
+  }
+
+  /* "scale" would also change the distance of "transform", so the details would slide */
+  .row .details[style] {
+    scale: 1;
   }
 }
 
@@ -603,7 +657,7 @@ dt button::after {
       top 0s 1s,
       bottom 0s 1s,
       left 0s 1s,
-      translate 0s 1s;
+      transform 0s 1s;
   }
 
   .details:popover-open,
@@ -612,7 +666,7 @@ dt button::after {
     scale: 1;
   }
 
-  /* A spring that starts fast. Only "translate" moves, so there is no layout work */
+  /* A spring that starts fast. Only "transform" moves, so there is no layout work */
   .row:hover .details {
     --spring: linear(0, 0.292, 0.53, 0.713, 0.846, 0.935, 0.992, 1.024, 1.039, 1.043, 1.041, 1.035, 1.028, 1.021, 1.015, 1.01, 1.006, 1.003, 1.001, 1, 1);
     transition:
@@ -620,7 +674,7 @@ dt button::after {
       scale 0.25s var(--spring),
       display 0.15s allow-discrete,
       overlay 0.15s allow-discrete,
-      translate 0.7s var(--spring);
+      transform 0.7s var(--spring);
   }
 
   @starting-style {
@@ -628,6 +682,11 @@ dt button::after {
     .row:hover .details {
       opacity: 0;
       scale: 0.96;
+    }
+
+    .row:hover .details[style] {
+      --size: 0.96;
+      scale: 1;
     }
   }
 }
@@ -999,7 +1058,7 @@ svg .pop {
   gap: 0.5rem;
 }
 
-.ask button,
+.answers button,
 .hire a {
   position: relative;
   display: inline-flex;
@@ -1018,7 +1077,7 @@ svg .pop {
 }
 
 /* Compact to look at, but 44px high to tap */
-.ask button::after,
+.answers button::after,
 .hire a::after {
   content: "";
   position: absolute;
@@ -1039,7 +1098,8 @@ svg .pop {
   background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
-.ask :is(button, a):focus-visible {
+.answers button:focus-visible,
+.hire a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 99px;
@@ -1086,20 +1146,6 @@ svg .pop {
 .hire a:hover {
   background: color-mix(in srgb, var(--accent) 85%, var(--ink));
   color: var(--on-accent);
-}
-
-.ask .close {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  color: var(--quiet);
-}
-
-.ask .close:hover {
-  color: var(--ink);
 }
 
 /* The card does not cover the end of the page or the keyboard focus */
