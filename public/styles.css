@@ -1053,9 +1053,54 @@ svg .pop {
   max-width: calc(100vw - 2rem);
 }
 
-/* The answer takes the place of the question */
+/* The answer takes the place of the question or the trigger */
 .ask:has(:popover-open) {
   visibility: hidden;
+}
+
+/* After "Yes", × collapses the answer to a trigger, which opens it again */
+.ask.known {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.known .question,
+.ask:not(.known) .trigger {
+  display: none;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 3px 1.125rem 3px 3px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.trigger:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.trigger img {
+  display: block;
+  border-radius: 50%;
+  background: #cfdcff; /* Like the large picture */
 }
 
 .question {
@@ -1169,6 +1214,10 @@ html:has(.ask[open]) {
   body:has(.ask[open]) main {
     padding-bottom: 10rem;
   }
+
+  body:has(.ask.known) main {
+    padding-bottom: 6rem;
+  }
 }
 
 /* It comes after a moment, so that the name is read first. "back": a recruiter who comes back */
@@ -1185,9 +1234,25 @@ html:has(.ask[open]) {
   }
 }
 
-.hire:popover-open {
-  transition: opacity 0.2s, scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+.hire {
+  opacity: 0;
+  scale: var(--small, 1);
   transform-origin: bottom right;
+  transition:
+    opacity 0.18s,
+    scale 0.2s ease-in,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+
+.hire:popover-open {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 0.2s,
+    scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1),
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
 }
 
 @starting-style {
@@ -1201,6 +1266,19 @@ html:has(.ask[open]) {
   .ask {
     --rise: 0.75rem;
     --small: 0.94;
+  }
+
+  /* The answer grows from the trigger, and collapses to it */
+  .ask.known {
+    --small: 0.3;
+  }
+
+  .trigger {
+    transition: scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  }
+
+  .ask:has(:popover-open) .trigger {
+    scale: 0.6;
   }
 }
 
@@ -1218,8 +1296,9 @@ html:has(.ask[open]) {
     max-width: 23rem;
   }
 
-  .hire:popover-open {
-    transform-origin: bottom;
+  /* The trigger stays in the corner, where it covers less text */
+  .ask.known {
+    left: auto;
   }
 
   .question {
