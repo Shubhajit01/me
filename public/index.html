@@ -576,6 +576,37 @@
         <svg aria-hidden="true" width="14" height="13" viewBox="0 0 14 13"><path d="M7 12.5 1.3 6.8a3.5 3.5 0 0 1 0-5 3.5 3.5 0 0 1 5 0l.7.7.7-.7a3.5 3.5 0 0 1 5 0 3.5 3.5 0 0 1 0 5z" /></svg>
       </footer>
     </main>
+    <!-- Recruiter question, no JavaScript to open or close it: an open dialog, and a popover in it for the answer -->
+    <dialog open class="ask" id="ask" aria-labelledby="ask-title">
+      <form method="dialog">
+        <div class="question">
+          <p id="ask-title">Are you a recruiter?</p>
+          <div class="answers">
+            <button type="button" value="yes" popovertarget="hire" popovertargetaction="show">Yes, I am</button>
+            <button value="no">No, I’m not</button>
+          </div>
+        </div>
+        <div class="hire" popover="manual" id="hire" role="group" aria-labelledby="hire-title">
+          <h2 id="hire-title" tabindex="-1" autofocus>Your search can end here</h2>
+          <p class="quiet">7 years of products for Uber and London Stock Exchange Group.</p>
+          <ul>
+            <li><b>One hire, the full product</b> React, Node.js, Python and AI agents.</li>
+            <li><b>Results you can measure</b> Campaigns start in 3 days, not 2 weeks. Calculations run 8x faster.</li>
+            <li><b>Full ownership, no push needed</b> I find the problem, show a demo and ship the fix.</li>
+          </ul>
+          <a href="mailto:chatterjee.shubhajit01@gmail.com">Email me</a>
+          <button class="close" aria-label="Close">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.75"><path d="M1 1l10 10M11 1L1 11" /></svg>
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <!--
+      Remembers the answer in localStorage ("recruiter"), and then does not ask again.
+      Only the exact values "yes" and "no" count. A stored value never goes into the page.
+      Without JavaScript or storage, the card still works, but it asks on each visit.
+    -->
+    <script>(d=>{let k="recruiter",ok=v=>v==="yes"||v==="no";try{ok(localStorage.getItem(k))&&d.remove()}catch{}d.onclick=e=>{let v=e.target.value;try{ok(v)&&localStorage.setItem(k,v)}catch{}}})(document.getElementById("ask"))</script>
     <!-- Cloudflare Web Analytics: counts visits, sets no cookies -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7e7ef47758d4e73a58e149688d96acc"}'></script>
   </body>
