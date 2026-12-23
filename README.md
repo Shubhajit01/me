@@ -1,6 +1,6 @@
 # me
 
-My portfolio: one HTML page and one CSS file. There is no build step. The only JavaScript is the visit counter (see Visits), and the page works without it.
+My portfolio: one HTML page and one CSS file. There is no build step. The only JavaScript is the visit counter (see Visits) and one line that remembers an answer (see Recruiter question). The page works without both.
 
 ## Files
 
@@ -31,6 +31,14 @@ Each row also has a `<dd class="details">`: a title (`<h5>`), then Why (the situ
 It follows the mouse with CSS only. The `<i>` elements in `track` are 32 x 3 invisible cells over the row. The cell below the mouse sets its number in `--x` for the move sideways, and becomes the CSS anchor for the position above or below the mouse. The details move with a spring curve that [Motion](https://motion.dev) calculated. For a new row, copy a full row and change the `id`, `popovertarget` and `interestfor` values.
 
 The Resume link is in a comment near the top of the page. Add the PDF to `public/`, then remove the comment marks.
+
+## Recruiter question
+
+A small card asks "Are you a recruiter?". "Yes" shows the reasons to hire me in the same place. The text is in `<dialog id="ask">` at the end of `public/index.html`.
+
+HTML opens and closes the card, with no JavaScript: the dialog is open from the start, "Yes" opens a popover in it, and the other buttons submit a `method="dialog"` form, which closes it. CSS shows the card after 1.5 seconds and hides the question while the reasons are open.
+
+One line of JavaScript stores "yes" or "no" as `recruiter` in `localStorage`, and removes the card on the next visit. To see the card again, run `localStorage.removeItem("recruiter")` in the browser console, then reload.
 
 ## Search engines
 
