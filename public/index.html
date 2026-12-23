@@ -584,6 +584,14 @@
     <!-- Recruiter question, no JavaScript to open or close it: an open dialog, and a popover in it for the answer -->
     <dialog open class="ask" id="ask" aria-labelledby="ask-title">
       <form method="dialog">
+        <button type="button" class="trigger" popovertarget="hire" popovertargetaction="show">
+          <picture>
+            <source type="image/avif" srcset="avatar.avif" />
+            <source type="image/webp" srcset="avatar.webp" />
+            <img src="avatar.png" alt="" width="36" height="36" loading="lazy" />
+          </picture>
+          Why hire me
+        </button>
         <div class="question">
           <p id="ask-title">Are you a recruiter?</p>
           <div class="answers">
@@ -600,19 +608,20 @@
             <li><b>Full ownership, no push needed</b> I find the problem, show a demo and ship the fix.</li>
           </ul>
           <a href="mailto:chatterjee.shubhajit01@gmail.com">Email me</a>
-          <button class="close" value="closed" aria-label="Close">
+          <button type="button" class="close" value="closed" popovertarget="hire" popovertargetaction="hide" aria-label="Close">
             <svg aria-hidden="true" width="12" height="12"><use href="#x" /></svg>
           </button>
         </div>
       </form>
     </dialog>
     <!--
-      Remembers the answer. "no": the card does not come back. "yes" (localStorage): the reasons
-      open by themselves on each visit. "closed" (sessionStorage): not again in this session.
+      Remembers the answer. "no": the card does not come back. "yes" (localStorage): the question
+      becomes the trigger ("known"), and the reasons open by themselves on each visit ("back").
+      "closed" (sessionStorage): only the trigger shows in this session.
       Only these exact values count, and a stored value never goes into the page.
-      Without JavaScript or storage, the card still works, but it asks on each visit.
+      Without JavaScript or storage, the card still works, but it asks again.
     -->
-    <script>(d=>{let k="recruiter",h=document.getElementById("hire");d.onclick=e=>{let v=e.target.closest("button")?.value;try{v==="closed"?sessionStorage.setItem(k,v):(v==="yes"||v==="no")&&localStorage.setItem(k,v)}catch{}};try{let v=localStorage.getItem(k);if(v==="no"||v==="yes"&&sessionStorage.getItem(k)==="closed")d.remove();else if(v==="yes"){h.querySelector("h2").autofocus=!1;d.classList.add("back");h.showPopover()}}catch{}})(document.getElementById("ask"))</script>
+    <script>(d=>{let k="recruiter",c=d.classList,h=document.getElementById("hire");d.onclick=e=>{let v=e.target.closest("button")?.value;c.remove("back");if(v==="yes")c.add("known");if(v==="closed")setTimeout(()=>d.querySelector(".trigger").focus());try{v==="closed"?sessionStorage.setItem(k,v):(v==="yes"||v==="no")&&localStorage.setItem(k,v)}catch{}};try{let v=localStorage.getItem(k);if(v==="no")d.remove();else if(v==="yes"){c.add("known");if(sessionStorage.getItem(k)!=="closed"){h.querySelector("h2").autofocus=!1;c.add("back");h.showPopover()}}}catch{}})(document.getElementById("ask"))</script>
     <!-- Cloudflare Web Analytics: counts visits, sets no cookies -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7e7ef47758d4e73a58e149688d96acc"}'></script>
   </body>
