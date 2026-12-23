@@ -260,10 +260,9 @@ footer svg {
 
 /* Experience */
 
+/* More space than between groups, less than between page sections */
 .job + .job {
-  margin-top: 3rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--line);
+  margin-top: 3.5rem;
 }
 
 /*
@@ -271,8 +270,8 @@ footer svg {
   The padding covers the focus outlines, and the negative margin removes its effect on the layout.
 */
 .company {
-  margin: -0.75rem -0.5rem;
-  padding: 0.75rem 0.5rem;
+  margin: -0.75rem -0.5rem 0;
+  padding: 0.75rem 0.5rem 0.5rem;
   background: var(--paper);
 }
 
@@ -319,17 +318,84 @@ h3 small {
   white-space: nowrap;
 }
 
-h4 {
-  margin: 2rem 0 0.5rem;
+/* A line goes from the company to each group of achievements */
+.job {
+  --indent: calc(1.75rem + 1px);
+}
+
+.job h4,
+.job dl {
+  margin: 0;
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--line);
+}
+
+.job h4 {
+  position: relative;
+  padding-block: 2rem 0.5rem;
   font-size: 1rem;
   font-weight: 600;
+}
+
+.job h4 span {
+  color: var(--quiet);
+  font-weight: 400;
+}
+
+.job h4::before {
+  content: "";
+  position: absolute;
+  top: 2.8rem;
+  left: 0;
+  width: 1.125rem;
+  border-top: 1px solid var(--line);
+}
+
+/* The end of the line fades out, like its start below the company */
+.job dl:last-child {
+  position: relative;
+}
+
+.job dl:last-child::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -2px;
+  width: 3px;
+  height: 1rem;
+  background: linear-gradient(transparent, var(--paper));
+  pointer-events: none;
+}
+
+/* The line of a group is blue while the mouse or the keyboard focus is in the group */
+.job h4,
+.job h4::before,
+.job dl {
+  transition: border-color 0.15s;
+}
+
+@media (hover: hover) {
+  .job h4:hover,
+  .job h4:hover::before,
+  .job h4:hover + dl,
+  .job h4:has(+ dl:hover),
+  .job h4:has(+ dl:hover)::before,
+  .job dl:hover {
+    border-color: var(--accent);
+  }
+}
+
+.job h4:has(+ dl :focus-visible),
+.job h4:has(+ dl :focus-visible)::before,
+.job dl:has(:focus-visible) {
+  border-color: var(--accent);
 }
 
 .row {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.375rem 3rem;
+  gap: 0.375rem 2rem;
 }
 
 .row + .row {
@@ -337,7 +403,7 @@ h4 {
 }
 
 dt {
-  flex: 1 1 17.5rem;
+  flex: 1 1 16rem;
   color: var(--quiet);
   text-wrap: balance;
 }
@@ -512,14 +578,14 @@ dt button:focus-visible {
     */
     .row {
       --x: 0;
-      --row: min(40rem, 100vw - 3rem);
+      --row: calc(min(40rem, 100vw - 3rem) - var(--indent)); /* The width of the row */
     }
 
     .details,
     .details:popover-open,
     .details:not(:popover-open) {
       left: anchor(--label left);
-      translate: min(var(--x) * var(--row) / 32 + 0.5rem, 50vw + var(--row) / 2 - var(--width) - 1rem);
+      translate: min(var(--x) * var(--row) / 32 + 0.5rem, 50vw + (var(--row) - var(--indent)) / 2 - var(--width) - 1rem);
     }
 
     /* For small windows, where the details do not fit above or below the mouse */
