@@ -1,77 +1,35 @@
-# me
+# Hey, I’m Shubhajit
 
-My portfolio: one HTML page and one CSS file. There is no build step. It has two one-line scripts (see Details of an achievement, and Recruiter question) and the visit counter (see Visits). The page works without all of them.
+I am a Senior Software Engineer in Hyderabad, India, with 7 years of experience. This is my portfolio.
 
-## Files
+**[See it live: me.shubhajit.workers.dev](https://me.shubhajit.workers.dev)**
 
-| File | What it is |
-| :-- | :-- |
-| `public/index.html` | All the text, drawings and logos |
-| `public/styles.css` | All the styles and animations |
-| `public/avatar.*` | Profile picture: AVIF first, then WebP, then PNG |
-| `public/favicon.svg` | A blue squircle with the white "S" from Geist Mono, as paths |
-| `public/robots.txt`, `public/sitemap.xml` | For search engines |
-| `public/fonts/` | Geist Mono, hosted here |
-| `wrangler.jsonc` | Cloudflare Workers settings |
+[![The portfolio’s preview card: my portrait, name and job title](public/preview.png)](https://me.shubhajit.workers.dev)
 
-## Change the content
+## What you will find
 
-For a new skill, copy a chip. If it has a logo, minify it with [SVGO](https://svgo.dev), add it as a `<symbol>` to `<svg class="logos">` at the top of the page, and use its `id`. The logos are in the page, not in a separate file, so that they show at the same time as the text. Use `currentColor` for a black logo.
+My work for Uber and London Stock Exchange Group, via EPAM Systems. The page shows what changed for the people who use it:
 
-The logos come from SVG Logos and Simple Icons (CC0) and Material Icon Theme (MIT).
+| | Before | Now |
+| :-- | :-- | :-- |
+| Start a new campaign | 2 weeks | 3 days |
+| Load a profile | 2 seconds | 0.8 seconds |
+| Run a critical calculation | 4 minutes | Under 30 seconds |
+| Move old forms to a new system | 6 months | 1 month |
 
-Edit `public/index.html`. Each achievement is one `<div class="row">` with a label (`<dt>`) and a drawing (`<dd>`).
+Point at or tap a result on the page to read the story behind it.
 
-For a bar, `--part` on `<p class="win">` is the new value divided by the old value. For example, 3 days instead of 14 days is `--part: .214`.
+You will also find two projects of my own:
 
-### Details of an achievement
+- **[Bhromon](https://bhromon.shubhajit.workers.dev)** turns a rough trip idea into a daily plan, with real places on a map.
+- **[Chore](https://chore.pages.dev)** is a task board where you drag and drop your work.
 
-Each row also has a `<dd class="details">`: a title (`<h5>`), then Why (the situation), What (the task), How (the action) and Result (`<h6>`), with 1 short sentence each. Leave out a part that you do not know. It opens on hover, focus or tap.
+## How I made it
 
-It follows the mouse. A small script at the end of `public/index.html` gives the position of the mouse to CSS as `--x` and `--y`, at most one time for each frame (`requestAnimationFrame`). CSS does all the movement, with a spring curve that [Motion](https://motion.dev) calculated. Without JavaScript, the details open next to the label. For a new row, copy a full row and change the `id`, `popovertarget` and `interestfor` values.
+I wanted a page that is quick to read and quick to open. It has few words, small drawings in place of long text, and a light and a dark theme. I designed it, and built it with Claude.
 
-The Resume link is in a comment near the top of the page. Add the PDF to `public/`, then remove the comment marks.
+It is plain HTML and CSS, with very little JavaScript. To change or run the site, read the [maintenance guide](docs/maintenance.md).
 
-## Recruiter question
+## Say hello
 
-A small card asks "Are you a recruiter?". "Yes" shows the reasons to hire me in the same place. The text is in `<dialog id="ask">` at the end of `public/index.html`.
-
-HTML opens and closes the card, with no JavaScript: the dialog is open from the start, "Yes" opens a popover in it, × closes the popover, and "No" submits a `method="dialog"` form, which closes the dialog. CSS shows the card after 1.5 seconds and hides the question while the reasons are open.
-
-One line of JavaScript remembers the answer. After "Yes", it also changes the question to a trigger, "Why hire me", which opens the reasons again:
-
-- "No": `recruiter` is "no" in `localStorage`. The card does not come back.
-- "Yes": `recruiter` is "yes" in `localStorage`. On the next visits, the reasons open by themselves.
-- × on the reasons: `recruiter` is "closed" in `sessionStorage`. Only the trigger shows, until the visitor comes back in a new tab.
-
-To start again, run `localStorage.clear(); sessionStorage.clear()` in the browser console, then reload.
-
-## Search engines
-
-When your job, city or skills change, also change the `<head>` of `public/index.html`: the title, the description, the keywords and the structured data (JSON-LD).
-
-## Visits
-
-[Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics) counts the visits. The script is at the end of `public/index.html`. Its token is public, not a secret. It does not count clicks on links.
-
-## Colours
-
-All colours are at the top of `public/styles.css`. The dark theme follows the device setting. In a drawing, use the `stroke-*` and `fill-*` classes, not fixed colours, so that it works in both themes.
-
-## Font
-
-The font file has only English letters, digits, common punctuation, and weights 400 to 600. Any other character shows in the fallback font.
-
-These tools made the files:
-
-- `fonttools varLib.instancer` and `pyftsubset`: the font file
-- [Capsize](https://seek-oss.github.io/capsize/) `createFontStack`: the fallback fonts in `styles.css`
-- `fonttools` and [SVGO](https://svgo.dev): the favicon
-- [sharp](https://sharp.pixelplumbing.com): the AVIF, WebP and PNG profile pictures
-
-## Preview and deploy
-
-```sh
-npx wrangler dev
-npx wrangler deploy
-```
+Find me on [LinkedIn](https://www.linkedin.com/in/shubhajit-chatterjee/), or use the email link on [the site](https://me.shubhajit.workers.dev).
