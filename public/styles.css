@@ -1177,6 +1177,16 @@ svg .pop {
   outline: none; /* Only gets the focus so that screen readers say it */
 }
 
+/* A recruiter who answered on an earlier visit sees a different title */
+.ask:not(.again) .next-visit,
+.again .first-visit {
+  display: none;
+}
+
+.again .next-visit + .quiet {
+  margin-top: 0.875rem;
+}
+
 .hire p,
 .hire li {
   text-wrap: pretty;

@@ -600,7 +600,11 @@
           </div>
         </div>
         <div class="hire" popover="manual" id="hire" role="group" aria-labelledby="hire-title">
-          <h2 id="hire-title" tabindex="-1" autofocus>Your search can end here</h2>
+          <h2 id="hire-title" tabindex="-1" autofocus>
+            <span class="first-visit">Your search ends here!</span>
+            <span class="next-visit">Welcome back!</span>
+          </h2>
+          <p class="next-visit">You told me you’re a recruiter.<br>Your search ends here!</p>
           <p class="quiet">7 years of products for Uber and London Stock Exchange Group.</p>
           <ul>
             <li><b>One hire, the full product</b> React, Node.js, Python and AI agents.</li>
@@ -617,11 +621,12 @@
     <!--
       Remembers the answer. "no": the card does not come back. "yes" (localStorage): the question
       becomes the trigger ("known"), and the reasons open by themselves on each visit ("back").
+      "again": the text for a recruiter who answered on an earlier visit.
       "closed" (sessionStorage): only the trigger shows in this session.
       Only these exact values count, and a stored value never goes into the page.
       Without JavaScript or storage, the card still works, but it asks again.
     -->
-    <script>(d=>{let k="recruiter",c=d.classList,h=document.getElementById("hire");d.onclick=e=>{let v=e.target.closest("button")?.value;c.remove("back");if(v==="yes")c.add("known");if(v==="closed")setTimeout(()=>d.querySelector(".trigger").focus());try{v==="closed"?sessionStorage.setItem(k,v):(v==="yes"||v==="no")&&localStorage.setItem(k,v)}catch{}};try{let v=localStorage.getItem(k);if(v==="no")d.remove();else if(v==="yes"){c.add("known");if(sessionStorage.getItem(k)!=="closed"){h.querySelector("h2").autofocus=!1;c.add("back");h.showPopover()}}}catch{}})(document.getElementById("ask"))</script>
+    <script>(d=>{let k="recruiter",c=d.classList,h=document.getElementById("hire");d.onclick=e=>{let v=e.target.closest("button")?.value;c.remove("back");if(v==="yes")c.add("known");if(v==="closed")setTimeout(()=>d.querySelector(".trigger").focus());try{v==="closed"?sessionStorage.setItem(k,v):(v==="yes"||v==="no")&&localStorage.setItem(k,v)}catch{}};try{let v=localStorage.getItem(k);if(v==="no")d.remove();else if(v==="yes"){c.add("known","again");if(sessionStorage.getItem(k)!=="closed"){h.querySelector("h2").autofocus=!1;c.add("back");h.showPopover()}}}catch{}})(document.getElementById("ask"))</script>
     <!-- Cloudflare Web Analytics: counts visits, sets no cookies -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7e7ef47758d4e73a58e149688d96acc"}'></script>
   </body>

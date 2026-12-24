@@ -41,7 +41,7 @@ HTML opens and closes the card, with no JavaScript: the dialog is open from the 
 One line of JavaScript remembers the answer. After "Yes", it also changes the question to a trigger, "Why hire me", which opens the reasons again:
 
 - "No": `recruiter` is "no" in `localStorage`. The card does not come back.
-- "Yes": `recruiter` is "yes" in `localStorage`. On the next visits, the reasons open by themselves.
+- "Yes": `recruiter` is "yes" in `localStorage`. On the next visits, the reasons open by themselves, with a different title (`next-visit` in place of `first-visit`).
 - × on the reasons: `recruiter` is "closed" in `sessionStorage`. Only the trigger shows, until the visitor comes back in a new tab.
 
 To start again, run `localStorage.clear(); sessionStorage.clear()` in the browser console, then reload.
