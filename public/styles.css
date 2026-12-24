@@ -33,6 +33,7 @@
   --line: #d5d9e0;
   --sketch: #aab1bd;
   --accent: #1d4ed8;
+  --teal: #0ea5b7; /* Only in the background gradients */
   --on-accent: #fff;
   --heart: #dc2626;
   --raised: #fff;
@@ -69,7 +70,12 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background-color: var(--paper);
+  /* A slight tint at the top. It ends above the companies, because they have a plain background */
+  background-image:
+    radial-gradient(min(60rem, 120vw) 34rem at 85% -4rem in oklab, color-mix(in oklab, var(--accent) 9%, transparent), transparent),
+    radial-gradient(min(48rem, 90vw) 30rem at 0% 6rem in oklab, color-mix(in oklab, var(--teal) 7%, transparent), transparent);
+  background-repeat: no-repeat;
   color: var(--ink);
   font: 400 1rem/1.6 "Geist Mono", "Geist Mono Fallback: Roboto Mono",
     "Geist Mono Fallback: Courier New", ui-monospace, monospace;
@@ -1042,7 +1048,10 @@ svg .pop {
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--raised);
+  background-color: var(--raised);
+  background-image:
+    radial-gradient(24rem 16rem at 100% 0% in oklab, color-mix(in oklab, var(--accent) 13.5%, transparent), transparent),
+    radial-gradient(20rem 16rem at 0% 100% in oklab, color-mix(in oklab, var(--teal) 10.5%, transparent), transparent);
   box-shadow: var(--shadow);
   color: var(--ink);
   font-size: 0.875rem;
