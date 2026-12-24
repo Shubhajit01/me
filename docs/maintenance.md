@@ -1,0 +1,80 @@
+# How to change this site
+
+The site is one HTML page and one CSS file. There is no build step. It has two one-line scripts (see Details of an achievement, and Recruiter question) and the visit counter (see Visits). The page works without all of them.
+
+## Files
+
+| File | What it is |
+| :-- | :-- |
+| `public/index.html` | All the text, drawings and logos |
+| `public/styles.css` | All the styles and animations |
+| `public/avatar.*` | Profile picture: AVIF first, then WebP, then PNG |
+| `public/favicon.svg` | A blue squircle with the white "S" from Geist Mono, as paths |
+| `public/robots.txt`, `public/sitemap.xml` | For search engines |
+| `public/fonts/` | Geist Mono, hosted here |
+| `wrangler.jsonc` | Cloudflare Workers settings |
+
+## Change the content
+
+For a new skill, copy a chip. If it has a logo, minify it with [SVGO](https://svgo.dev), add it as a `<symbol>` to `<svg class="logos">` at the top of the page, and use its `id`. The logos are in the page, not in a separate file, so that they show at the same time as the text. Use `currentColor` for a black logo.
+
+The logos come from SVG Logos and Simple Icons (CC0) and Material Icon Theme (MIT).
+
+Edit `public/index.html`. Each achievement is one `<div class="row">` with a label (`<dt>`) and a drawing (`<dd>`).
+
+For a bar, `--part` on `<p class="win">` is the new value divided by the old value. For example, 3 days instead of 14 days is `--part: .214`.
+
+### Details of an achievement
+
+Each row also has a `<dd class="details">`: a title (`<h5>`), then Why (the situation), What (the task), How (the action) and Result (`<h6>`), with 1 short sentence each. Leave out a part that you do not know. It opens on hover, focus or tap.
+
+It follows the mouse. A small script at the end of `public/index.html` gives the position of the mouse to CSS as `--x` and `--y`, at most one time for each frame (`requestAnimationFrame`). CSS does all the movement, with a spring curve that [Motion](https://motion.dev) calculated. Without JavaScript, the details open next to the label. For a new row, copy a full row and change the `id`, `popovertarget` and `interestfor` values.
+
+The Resume link is in a comment near the top of the page. Add the PDF to `public/`, then remove the comment marks.
+
+## Recruiter question
+
+A small card asks "Are you a recruiter?". "Yes" shows the reasons to hire me in the same place. The text is in `<dialog id="ask">` at the end of `public/index.html`.
+
+HTML opens and closes the card, with no JavaScript: the dialog is open from the start, "Yes" opens a popover in it, × closes the popover, and "No" submits a `method="dialog"` form, which closes the dialog. CSS shows the card after 1.5 seconds and hides the question while the reasons are open.
+
+One line of JavaScript remembers the answer. After "Yes", it also changes the question to a trigger, "Why hire me", which opens the reasons again:
+
+- "No": `recruiter` is "no" in `localStorage`. The card does not come back.
+- "Yes": `recruiter` is "yes" in `localStorage`. On the next visits, the reasons open by themselves.
+- × on the reasons: `recruiter` is "closed" in `sessionStorage`. Only the trigger shows, until the visitor comes back in a new tab.
+
+To start again, run `localStorage.clear(); sessionStorage.clear()` in the browser console, then reload.
+
+## Search engines
+
+When your job, city or skills change, also change the `<head>` of `public/index.html`: the title, the description, the keywords and the structured data (JSON-LD).
+
+## Visits
+
+[Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics) counts the visits. The script is at the end of `public/index.html`. Its token is public, not a secret. It does not count clicks on links.
+
+## Colours
+
+All colours are at the top of `public/styles.css`. The dark theme follows the device setting. In a drawing, use the `stroke-*` and `fill-*` classes, not fixed colours, so that it works in both themes.
+
+## Font
+
+The font file has only English letters, digits, common punctuation, and weights 400 to 600. Any other character shows in the fallback font.
+
+These tools made the files:
+
+- `fonttools varLib.instancer` and `pyftsubset`: the font file
+- [Capsize](https://seek-oss.github.io/capsize/) `createFontStack`: the fallback fonts in `styles.css`
+- `fonttools` and [SVGO](https://svgo.dev): the favicon
+- [sharp](https://sharp.pixelplumbing.com): the AVIF, WebP and PNG profile pictures
+
+## Preview and deploy
+
+To see the site on your computer:
+
+```sh
+npx wrangler dev
+```
+
+A merge to `master` puts the site live automatically. To do it by hand, run `npx wrangler deploy`.
