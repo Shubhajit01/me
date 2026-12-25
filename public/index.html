@@ -23,6 +23,16 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Hey, I’m Shubhajit. Senior Software Engineer, Full-Stack" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Site name for Google: keep it the same as og:site_name -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Shubhajit Chatterjee",
+        "alternateName": ["Shubhajit", "me.shubhajit.workers.dev"],
+        "url": "https://me.shubhajit.workers.dev/"
+      }
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -59,7 +69,9 @@
         }
       }
     </script>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <!-- The PNG is for Google Search, which does not list SVG as a supported icon format -->
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg" />
     <link rel="preload" as="font" type="font/woff2" href="fonts/geist-mono.woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>

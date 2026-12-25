@@ -10,6 +10,7 @@ The site is one HTML page and one CSS file. There is no build step. It has two o
 | `public/styles.css` | All the styles and animations |
 | `public/avatar.*` | Profile picture: AVIF first, then WebP, then PNG |
 | `public/favicon.svg` | A blue squircle with the white "S" from Geist Mono, as paths |
+| `public/favicon.png`, `public/favicon.ico` | The same icon for Google Search (PNG) and for tools that look for `/favicon.ico` |
 | `public/robots.txt`, `public/sitemap.xml` | For search engines |
 | `public/fonts/` | Geist Mono, hosted here |
 | `wrangler.jsonc` | Cloudflare Workers settings |
@@ -50,6 +51,8 @@ To start again, run `localStorage.clear(); sessionStorage.clear()` in the browse
 
 When your job, city or skills change, also change the `<head>` of `public/index.html`: the title, the description, the keywords and the structured data (JSON-LD).
 
+Google shows a site name and an icon above each result. The name comes mainly from the `WebSite` structured data; keep it the same as `og:site_name`. The icon must be a PNG or ICO, because Google does not list SVG as supported. If you change `favicon.svg`, make the PNG and ICO again, and keep the file names. Google can take some weeks to show a change.
+
 ## Visits
 
 [Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics) counts the visits. The script is at the end of `public/index.html`. Its token is public, not a secret. It does not count clicks on links.
@@ -66,7 +69,8 @@ These tools made the files:
 
 - `fonttools varLib.instancer` and `pyftsubset`: the font file
 - [Capsize](https://seek-oss.github.io/capsize/) `createFontStack`: the fallback fonts in `styles.css`
-- `fonttools` and [SVGO](https://svgo.dev): the favicon
+- `fonttools` and [SVGO](https://svgo.dev): the favicon (SVG)
+- [sharp](https://sharp.pixelplumbing.com) and [Pillow](https://python-pillow.org): the PNG and ICO favicons
 - [sharp](https://sharp.pixelplumbing.com): the AVIF, WebP and PNG profile pictures
 
 ## Preview and deploy
