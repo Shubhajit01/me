@@ -1,10 +1,11 @@
 #!/bin/sh
-# Copies public/ to dist/ and gives the cached files a hash of their content in the name,
-# so that browsers can keep them for 1 year (see public/_headers).
+# Copies src/ and assets/ side by side into dist/, and gives the cached files a hash of their content in the name,
+# so that browsers can keep them for 1 year (see src/_headers).
 set -e
 cd "$(dirname "$0")"
 rm -rf dist
-cp -r public dist
+mkdir dist
+cp -r src/. assets/. dist/
 
 # $1 is the file to copy, $2 is the file that links to it.
 # The first name stays too, because other sites can ask for it.
