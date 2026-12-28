@@ -1,0 +1,10 @@
+# Files with a hash in the name (see build.sh), and the font: the browser keeps them for 1 year.
+# All other files, and the page, keep the Cloudflare default: the browser checks them on each visit.
+/styles-*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/geist-mono.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/favicon-*
+  Cache-Control: public, max-age=31536000, immutable
+/avatar-*
+  Cache-Control: public, max-age=31536000, immutable
