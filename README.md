@@ -4,7 +4,7 @@ I am a Senior Software Engineer in Hyderabad, India, with 7 years of experience.
 
 **[See it live: me.shubhajit.workers.dev](https://me.shubhajit.workers.dev)**
 
-[![The portfolio’s preview card: my portrait, name and job title](public/preview.png)](https://me.shubhajit.workers.dev)
+[![The portfolio’s preview card: my portrait, name and job title](assets/preview.png)](https://me.shubhajit.workers.dev)
 
 ## What you will find
 

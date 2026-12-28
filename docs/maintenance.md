@@ -6,22 +6,22 @@ The site is one HTML page and one CSS file. A small script, `build.sh`, prepares
 
 | File | What it is |
 | :-- | :-- |
-| `public/index.html` | All the text, drawings and logos |
-| `public/styles.css` | All the styles and animations |
-| `public/avatar.*` | Profile picture: AVIF first, then WebP, then PNG |
-| `public/favicon.svg` | A blue squircle with the white "S" from Geist Mono, as paths |
-| `public/favicon.png`, `public/favicon.ico` | The same icon for Google Search (PNG) and for tools that look for `/favicon.ico` |
-| `public/robots.txt`, `public/sitemap.xml` | For search engines |
-| `public/fonts/` | Geist Mono, hosted here |
-| `public/_headers` | The browser cache rules |
+| `src/index.html` | All the text, drawings and logos |
+| `src/styles.css` | All the styles and animations |
+| `assets/avatar.*` | Profile picture: AVIF first, then WebP, then PNG |
+| `assets/favicon.svg` | A blue squircle with the white "S" from Geist Mono, as paths |
+| `assets/favicon.png`, `assets/favicon.ico` | The same icon for Google Search (PNG) and for tools that look for `/favicon.ico` |
+| `src/robots.txt`, `src/sitemap.xml` | For search engines |
+| `assets/fonts/` | Geist Mono, hosted here |
+| `src/_headers` | The browser cache rules |
 | `build.sh` | Makes `dist/`, the folder that goes live |
 | `wrangler.jsonc` | Cloudflare Workers settings |
 
 ## Browser cache
 
-`build.sh` copies `public/` to `dist/`. It adds a hash of the content to the name of the CSS, SVG icon and profile pictures, and updates the links. The browser keeps these files for 1 year (`public/_headers`). A changed file gets a new name. The font almost never changes, so it keeps its name and is also kept for 1 year: if you change the font file, give it a new name. The browser checks the page on each visit, so visitors get each change immediately.
+`src/` holds the code and `assets/` holds the pictures and the font. `build.sh` copies both side by side into `dist/`, so link a file by its name only (`avatar.webp`, not `../assets/avatar.webp`). It adds a hash of the content to the name of the CSS, SVG icon and profile pictures, and updates the links. The browser keeps these files for 1 year (`src/_headers`). A changed file gets a new name. The font almost never changes, so it keeps its name and is also kept for 1 year: if you change the font file, give it a new name. The browser checks the page on each visit, so visitors get each change immediately.
 
-Edit only `public/`. `wrangler` runs the script for you. Write each link to one of these files in double quotes, as `"avatar.webp"`, or the script does not find it.
+Edit only `src/` and `assets/`. `wrangler` runs the script for you. Write each link to one of these files in double quotes, as `"avatar.webp"`, or the script does not find it.
 
 ## Change the content
 
@@ -29,7 +29,7 @@ For a new skill, copy a chip. If it has a logo, minify it with [SVGO](https://sv
 
 The logos come from SVG Logos and Simple Icons (CC0) and Material Icon Theme (MIT).
 
-Edit `public/index.html`. Each achievement is one `<div class="row">` with a label (`<dt>`) and a drawing (`<dd>`).
+Edit `src/index.html`. Each achievement is one `<div class="row">` with a label (`<dt>`) and a drawing (`<dd>`).
 
 For a bar, `--part` on `<p class="win">` is the new value divided by the old value. For example, 3 days instead of 14 days is `--part: .214`.
 
@@ -37,13 +37,13 @@ For a bar, `--part` on `<p class="win">` is the new value divided by the old val
 
 Each row also has a `<dd class="details">`: a title (`<h5>`), then Why (the situation), What (the task), How (the action) and Result (`<h6>`), with 1 short sentence each. Leave out a part that you do not know. It opens on hover, focus or tap.
 
-It follows the mouse. A small script at the end of `public/index.html` gives the position of the mouse to CSS as `--x` and `--y`, at most one time for each frame (`requestAnimationFrame`). CSS does all the movement, with a spring curve that [Motion](https://motion.dev) calculated. Without JavaScript, the details open next to the label. For a new row, copy a full row and change the `id`, `popovertarget` and `interestfor` values.
+It follows the mouse. A small script at the end of `src/index.html` gives the position of the mouse to CSS as `--x` and `--y`, at most one time for each frame (`requestAnimationFrame`). CSS does all the movement, with a spring curve that [Motion](https://motion.dev) calculated. Without JavaScript, the details open next to the label. For a new row, copy a full row and change the `id`, `popovertarget` and `interestfor` values.
 
-The Resume link is in a comment near the top of the page. Add the PDF to `public/`, then remove the comment marks.
+The Resume link is in a comment near the top of the page. Add the PDF to `assets/`, then remove the comment marks.
 
 ## Recruiter question
 
-A small card asks "Are you a recruiter?". "Yes" shows the reasons to hire me in the same place. The text is in `<dialog id="ask">` at the end of `public/index.html`.
+A small card asks "Are you a recruiter?". "Yes" shows the reasons to hire me in the same place. The text is in `<dialog id="ask">` at the end of `src/index.html`.
 
 HTML opens and closes the card, with no JavaScript: the dialog is open from the start, "Yes" opens a popover in it, × closes the popover, and "No" submits a `method="dialog"` form, which closes the dialog. CSS shows the card after 1.5 seconds and hides the question while the reasons are open.
 
@@ -57,17 +57,17 @@ To start again, run `localStorage.clear(); sessionStorage.clear()` in the browse
 
 ## Search engines
 
-When your job, city or skills change, also change the `<head>` of `public/index.html`: the title, the description, the keywords and the structured data (JSON-LD).
+When your job, city or skills change, also change the `<head>` of `src/index.html`: the title, the description, the keywords and the structured data (JSON-LD).
 
 Google shows a site name and an icon above each result. The name comes mainly from the `WebSite` structured data; keep it the same as `og:site_name`. The icon must be a PNG or ICO, because Google does not list SVG as supported. If you change `favicon.svg`, make the PNG and ICO again, and keep the file names. Google can take some weeks to show a change.
 
 ## Visits
 
-[Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics) counts the visits. The script is at the end of `public/index.html`. Its token is public, not a secret. It does not count clicks on links.
+[Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics) counts the visits. The script is at the end of `src/index.html`. Its token is public, not a secret. It does not count clicks on links.
 
 ## Colours
 
-All colours are at the top of `public/styles.css`. The dark theme follows the device setting. In a drawing, use the `stroke-*` and `fill-*` classes, not fixed colours, so that it works in both themes.
+All colours are at the top of `src/styles.css`. The dark theme follows the device setting. In a drawing, use the `stroke-*` and `fill-*` classes, not fixed colours, so that it works in both themes.
 
 ## Font
 
