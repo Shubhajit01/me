@@ -19,8 +19,9 @@ My work for Uber and London Stock Exchange Group, via EPAM Systems. The page sho
 
 Point at or tap a result on the page to read the story behind it.
 
-You will also find two projects of my own:
+You will also find three projects of my own:
 
+- **[Agent OS](https://agent-os.shubhajit.workers.dev)** runs AI coding agents in parallel and merges their pull requests.
 - **[Bhromon](https://bhromon.shubhajit.workers.dev)** turns a rough trip idea into a daily plan, with real places on a map.
 - **[Chore](https://chore.pages.dev)** is a task board where you drag and drop your work.
 
