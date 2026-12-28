@@ -19,9 +19,11 @@ The site is one HTML page and one CSS file. A small script, `build.sh`, prepares
 
 ## Browser cache
 
-`src/` holds the code and `assets/` holds the pictures and the font. `build.sh` copies both side by side into `dist/`, so link a file by its name only (`avatar.webp`, not `../assets/avatar.webp`). It adds a hash of the content to the name of the CSS, SVG icon and profile pictures, and updates the links. The browser keeps these files for 1 year (`src/_headers`). A changed file gets a new name. The font almost never changes, so it keeps its name and is also kept for 1 year: if you change the font file, give it a new name. The browser checks the page on each visit, so visitors get each change immediately.
+`src/` holds the code and `assets/` holds the pictures and the font. `build.sh` needs [Bun](https://bun.com). It puts both folders side by side, so link a file by its name only (`avatar.webp`, not `../assets/avatar.webp`). Then `bun build` writes `dist/`: it minifies the CSS and adds a hash of the content to the name of the CSS, icons and profile pictures. It does not minify the HTML or the scripts in it.
 
-Edit only `src/` and `assets/`. `wrangler` runs the script for you. Write each link to one of these files in double quotes, as `"avatar.webp"`, or the script does not find it.
+The browser keeps the hashed files for 1 year (`src/_headers`). A changed file gets a new name. The font almost never changes, so it keeps its name and is also kept for 1 year: if you change the font file, give it a new name. The browser checks the page on each visit, so visitors get each change immediately.
+
+Edit only `src/` and `assets/`. `wrangler` runs the build for you. Bun rewrites parts of the CSS, so after a change to the styles, check the page with `npx wrangler dev`.
 
 ## Change the content
 
