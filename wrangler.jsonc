@@ -4,7 +4,9 @@
   "name": "me",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // Makes dist/ from public/ before each deploy
+  "build": { "command": "sh build.sh", "watch_dir": "public" },
   "assets": {
-    "directory": "./public"
+    "directory": "./dist"
   }
 }

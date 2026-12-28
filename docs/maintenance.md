@@ -1,6 +1,6 @@
 # How to change this site
 
-The site is one HTML page and one CSS file. There is no build step. It has two one-line scripts (see Details of an achievement, and Recruiter question) and the visit counter (see Visits). The page works without all of them.
+The site is one HTML page and one CSS file. A small script, `build.sh`, prepares it for long browser caching. It has two one-line scripts (see Details of an achievement, and Recruiter question) and the visit counter (see Visits). The page works without all of them.
 
 ## Files
 
@@ -13,7 +13,15 @@ The site is one HTML page and one CSS file. There is no build step. It has two o
 | `public/favicon.png`, `public/favicon.ico` | The same icon for Google Search (PNG) and for tools that look for `/favicon.ico` |
 | `public/robots.txt`, `public/sitemap.xml` | For search engines |
 | `public/fonts/` | Geist Mono, hosted here |
+| `public/_headers` | The browser cache rules |
+| `build.sh` | Makes `dist/`, the folder that goes live |
 | `wrangler.jsonc` | Cloudflare Workers settings |
+
+## Browser cache
+
+`build.sh` copies `public/` to `dist/`. It adds a hash of the content to the name of the CSS, SVG icon and profile pictures, and updates the links. The browser keeps these files for 1 year (`public/_headers`). A changed file gets a new name. The font almost never changes, so it keeps its name and is also kept for 1 year: if you change the font file, give it a new name. The browser checks the page on each visit, so visitors get each change immediately.
+
+Edit only `public/`. `wrangler` runs the script for you. Write each link to one of these files in double quotes, as `"avatar.webp"`, or the script does not find it.
 
 ## Change the content
 
